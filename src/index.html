@@ -1,0 +1,1205 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HUB Coloprocto — Serviço de Proctologia</title>
+<style>
+:root{
+  --bg:#F3F6F5;
+  --white:#FFFFFF;
+  --border:#E1E6E3;
+  --border-strong:#CBD3CE;
+  --teal:#0E6E5C;
+  --teal-dark:#085041;
+  --teal-tint:#E6F2EF;
+  --clay:#B5502F;
+  --clay-tint:#F8E9E3;
+  --text:#1B2320;
+  --text-2:#5B6864;
+  --text-3:#8B9591;
+  --radius:10px;
+  --font: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;height:100%;}
+body{
+  font-family:var(--font);
+  background:var(--bg);
+  color:var(--text);
+  display:flex;
+  min-height:100vh;
+}
+::-webkit-scrollbar{width:8px;height:8px;}
+::-webkit-scrollbar-thumb{background:var(--border-strong);border-radius:4px;}
+
+/* ---------- SIDEBAR ---------- */
+#sidebar{
+  width:250px;
+  min-width:250px;
+  background:var(--white);
+  border-right:1px solid var(--border);
+  display:flex;
+  flex-direction:column;
+  padding:20px 14px;
+  position:sticky;
+  top:0;
+  height:100vh;
+  overflow-y:auto;
+}
+.brand{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:4px 10px 18px 10px;
+  border-bottom:1px solid var(--border);
+  margin-bottom:14px;
+}
+.brand-mark{
+  width:34px;height:34px;flex:none;
+  border-radius:8px;
+  background:var(--teal);
+  display:flex;align-items:center;justify-content:center;
+}
+.brand-title{font-size:16px;font-weight:700;line-height:1.15;letter-spacing:-0.2px;}
+.brand-sub{font-size:10px;color:var(--text-3);text-transform:uppercase;letter-spacing:0.5px;margin-top:1px;}
+
+.nav-group-label{font-size:10px;color:var(--text-3);text-transform:uppercase;letter-spacing:0.6px;padding:14px 10px 6px;}
+.nav-item{
+  display:flex;align-items:flex-start;gap:10px;
+  padding:9px 10px;
+  border-radius:8px;
+  cursor:pointer;
+  margin-bottom:2px;
+  border-left:3px solid transparent;
+}
+.nav-item:hover{background:var(--bg);}
+.nav-item.active{background:var(--teal-tint);border-left:3px solid var(--teal);}
+.nav-icon{width:18px;height:18px;flex:none;margin-top:1px;color:var(--text-2);}
+.nav-item.active .nav-icon{color:var(--teal-dark);}
+.nav-text{display:flex;flex-direction:column;}
+.nav-label{font-size:13.5px;font-weight:600;color:var(--text);}
+.nav-item.active .nav-label{color:var(--teal-dark);}
+.nav-desc{font-size:11px;color:var(--text-3);}
+
+.side-cards{
+  margin-top:auto;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:8px;
+  padding-top:16px;
+}
+.side-card{
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:10px 8px;
+  cursor:pointer;
+  text-align:left;
+  background:var(--white);
+}
+.side-card:hover{border-color:var(--border-strong);}
+.side-card-icon{color:var(--teal);margin-bottom:4px;}
+.side-card-title{font-size:11.5px;font-weight:700;}
+.side-card-sub{font-size:10px;color:var(--text-3);}
+
+/* ---------- MAIN ---------- */
+#main{flex:1;min-width:0;padding:28px 36px 60px;max-width:1180px;}
+.page-header{margin-bottom:22px;}
+.page-eyebrow{font-size:11px;color:var(--teal-dark);font-weight:700;text-transform:uppercase;letter-spacing:0.6px;}
+.page-title{font-size:24px;font-weight:700;letter-spacing:-0.3px;margin:2px 0 4px;}
+.page-sub{font-size:13.5px;color:var(--text-2);max-width:640px;}
+
+.panel{display:none;}
+.panel.active{display:block;}
+
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start;}
+@media(max-width:920px){.grid-2{grid-template-columns:1fr;}}
+
+.card{
+  background:var(--white);
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:20px 22px;
+}
+.card + .card{margin-top:16px;}
+.card-title{font-size:14px;font-weight:700;margin-bottom:14px;display:flex;align-items:center;gap:8px;}
+
+label{display:block;font-size:11.5px;font-weight:700;color:var(--text-2);text-transform:uppercase;letter-spacing:0.3px;margin:14px 0 5px;}
+label:first-child{margin-top:0;}
+input[type=text],input[type=date],select,textarea{
+  width:100%;
+  border:1px solid var(--border-strong);
+  border-radius:8px;
+  padding:9px 10px;
+  font-size:13.5px;
+  font-family:var(--font);
+  background:var(--white);
+  color:var(--text);
+}
+textarea{resize:vertical;min-height:60px;line-height:1.4;}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;}
+.hint{font-size:11px;color:var(--text-3);margin-top:4px;}
+.check-row{display:flex;align-items:center;gap:8px;margin:14px 0 6px;}
+.check-row input{width:auto;}
+.check-row span{font-size:13px;font-weight:600;}
+
+.chip-group{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px;}
+.chip{
+  border:1px solid var(--border-strong);
+  border-radius:20px;
+  padding:6px 12px;
+  font-size:12.5px;
+  cursor:pointer;
+  background:var(--white);
+  user-select:none;
+}
+.chip.selected{background:var(--teal);border-color:var(--teal);color:#fff;}
+
+.btn{
+  display:inline-flex;align-items:center;gap:6px;
+  border:1px solid var(--border-strong);
+  background:var(--white);
+  border-radius:8px;
+  padding:10px 16px;
+  font-size:13.5px;
+  font-weight:700;
+  cursor:pointer;
+  color:var(--text);
+}
+.btn:hover{background:var(--bg);}
+.btn-primary{background:var(--teal);border-color:var(--teal);color:#fff;}
+.btn-primary:hover{background:var(--teal-dark);}
+.btn-row{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap;}
+
+.preview-wrap{position:sticky;top:24px;}
+.preview-label{font-size:11px;color:var(--text-3);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:8px;display:flex;justify-content:space-between;}
+.preview{
+  background:var(--white);
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:26px 30px;
+  font-size:12.5px;
+  line-height:1.55;
+  white-space:pre-wrap;
+  max-height:640px;
+  overflow-y:auto;
+  min-height:200px;
+}
+.preview b{font-weight:700;}
+.preview .doc-title{font-weight:700;font-size:14px;text-align:center;display:block;margin-bottom:4px;}
+.preview .doc-sub{text-align:center;display:block;font-size:11px;color:var(--text-2);margin-bottom:16px;}
+.preview:empty::before{content:"Preencha o formulário ao lado — o documento aparece aqui.";color:var(--text-3);}
+
+.alert{
+  background:var(--clay-tint);
+  border:1px solid #E3C3B4;
+  border-radius:8px;
+  padding:10px 12px;
+  font-size:12px;
+  color:var(--teal-dark);
+  margin-bottom:14px;
+}
+.alert b{color:var(--clay);}
+
+.ref-table{width:100%;border-collapse:collapse;font-size:12.5px;margin:10px 0 4px;}
+.ref-table th,.ref-table td{border:1px solid var(--border);padding:6px 8px;text-align:left;}
+.ref-table th{background:var(--bg);font-weight:700;font-size:11px;text-transform:uppercase;color:var(--text-2);}
+
+.kb-section{margin-bottom:22px;}
+.kb-section h3{font-size:14px;margin:0 0 8px;}
+.kb-section p, .kb-section li{font-size:13px;color:var(--text-2);line-height:1.55;}
+.kb-section ul{margin:4px 0;padding-left:18px;}
+
+.toast{
+  position:fixed;bottom:24px;left:50%;transform:translateX(-50%);
+  background:var(--teal-dark);color:#fff;padding:10px 18px;border-radius:8px;
+  font-size:13px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s;
+  z-index:50;
+}
+.toast.show{opacity:1;}
+
+@media print{
+  #sidebar,.card,.btn-row,.page-header,.alert{display:none !important;}
+  .preview{border:none;max-height:none;overflow:visible;box-shadow:none;padding:0;}
+  #main{padding:0;max-width:none;}
+  .grid-2{display:block;}
+}
+</style>
+</head>
+<body>
+
+<div id="sidebar">
+  <div class="brand">
+    <div class="brand-mark">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M6 3C6 3 5 6 8 8C11 10 8 13 11 15C14 17 11 20 14 21" stroke="white" stroke-width="2.1" stroke-linecap="round"/><circle cx="6" cy="3" r="1.6" fill="white"/><circle cx="14" cy="21" r="1.6" fill="white"/></svg>
+    </div>
+    <div>
+      <div class="brand-title">HUB Coloprocto</div>
+      <div class="brand-sub">Serviço de Proctologia</div>
+    </div>
+  </div>
+
+  <div class="nav-group-label">Documentos</div>
+  <div class="nav-item active" data-panel="exames">
+    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 2h6v4H9z"/><path d="M9 6l-4 14a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1L15 6"/><path d="M9 12h6"/></svg>
+    <div class="nav-text"><span class="nav-label">Pedido de exames</span><span class="nav-desc">Colono, RSCF, pré-op, TC/RNM</span></div>
+  </div>
+  <div class="nav-item" data-panel="tcle">
+    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 15l2 2 4-4"/></svg>
+    <div class="nav-text"><span class="nav-label">Termos de consentimento</span><span class="nav-desc">TCLE orificial, convencional, endoscópico</span></div>
+  </div>
+  <div class="nav-item" data-panel="receituario">
+    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 2h6v4H9z"/><path d="M7 6h10v14a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2z"/><path d="M9.5 12.5h5M12 10v5"/></svg>
+    <div class="nav-text"><span class="nav-label">Receituário</span><span class="nav-desc">Alta, preparo, tratamento conservador</span></div>
+  </div>
+  <div class="nav-item" data-panel="alta">
+    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12l9-9 9 9"/><path d="M5 10v10h14V10"/></svg>
+    <div class="nav-text"><span class="nav-label">Evolução pós-alta</span><span class="nav-desc">Resumo de internação e orientações</span></div>
+  </div>
+  <div class="nav-item" data-panel="resumo">
+    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h16v16H4z"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>
+    <div class="nav-text"><span class="nav-label">Encaminhamento / resumo</span><span class="nav-desc">Evolução ambulatorial completa</span></div>
+  </div>
+  <div class="nav-item" data-panel="orientacoes">
+    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.1"/></svg>
+    <div class="nav-text"><span class="nav-label">Orientações ao paciente</span><span class="nav-desc">Linguagem leiga — pré/pós-op</span></div>
+  </div>
+
+  <div class="nav-group-label">Referência</div>
+  <div class="nav-item" data-panel="rotina">
+    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg>
+    <div class="nav-text"><span class="nav-label">Rotina do serviço</span><span class="nav-desc">Agenda, checklist, contatos, equipe</span></div>
+  </div>
+
+  <div class="side-cards">
+    <button class="side-card" onclick="goPanel('rotina')">
+      <div class="side-card-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18"/></svg></div>
+      <div class="side-card-title">Agenda</div>
+      <div class="side-card-sub">Semana do serviço</div>
+    </button>
+    <button class="side-card" onclick="goPanel('rotina');setTimeout(()=>document.getElementById('kb-contatos').scrollIntoView({behavior:'smooth'}),80);">
+      <div class="side-card-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.5 2.7.6a2 2 0 0 1 1.9 2z"/></svg></div>
+      <div class="side-card-title">Ramais</div>
+      <div class="side-card-sub">Contatos rápidos</div>
+    </button>
+  </div>
+</div>
+
+<div id="main">
+
+<!-- ================= PEDIDO DE EXAMES ================= -->
+<div class="panel active" id="panel-exames">
+  <div class="page-header">
+    <div class="page-eyebrow">Documento</div>
+    <div class="page-title">Pedido de exames</div>
+    <div class="page-sub">Colonoscopia, retossigmoidoscopia flexível, laboratoriais pré-operatórios e exames de imagem — com justificativa clínica e lembretes do checklist do ambulatório.</div>
+  </div>
+  <div class="grid-2">
+    <div>
+      <div class="card">
+        <div class="card-title">Tipo de exame</div>
+        <select id="ex-tipo" onchange="renderExame()">
+          <option value="colono">Colonoscopia</option>
+          <option value="rscf">Retossigmoidoscopia flexível (RSCF)</option>
+          <option value="lab">Exames laboratoriais pré-operatórios</option>
+          <option value="imagem">Tomografia / Ressonância (estadiamento)</option>
+        </select>
+
+        <div class="row2">
+          <div><label>Nome do paciente</label><input type="text" id="ex-nome" oninput="renderExame()"></div>
+          <div><label>Registro (prontuário)</label><input type="text" id="ex-registro" oninput="renderExame()"></div>
+        </div>
+        <div class="row2">
+          <div><label>Idade</label><input type="text" id="ex-idade" oninput="renderExame()"></div>
+          <div><label>Médico solicitante</label><input type="text" id="ex-medico" oninput="renderExame()"></div>
+        </div>
+
+        <label>Indicação clínica</label>
+        <div class="chip-group" id="ex-indicacoes"></div>
+
+        <div id="ex-extra-rscf" style="display:none;">
+          <label>Sedação</label>
+          <div class="chip-group" id="ex-sedacao"></div>
+          <div class="hint">Regra do serviço: com sedação apenas segunda e terça-feira; não agendar 2 RSCF com sedação no mesmo dia.</div>
+        </div>
+
+        <div id="ex-extra-colono" style="display:none;">
+          <label>Perfil do paciente (regra de segunda-feira sem anestesista)</label>
+          <select id="ex-perfil-colono" onchange="renderExame()">
+            <option value="">Selecione...</option>
+            <option value="facil">Paciente saudável, colono fácil, sem polipectomia/mucosectomia prevista</option>
+            <option value="complexo">Necessita anestesista (comorbidades, previsão de polipectomia/mucosectomia)</option>
+          </select>
+        </div>
+
+        <div id="ex-extra-cirurgia" style="display:none;">
+          <label>Cirurgia proposta (para pré-operatório)</label>
+          <input type="text" id="ex-cirurgia-proposta" placeholder="Ex.: hemorroidectomia, retossigmoidectomia..." oninput="renderExame()">
+        </div>
+
+        <label>Observações adicionais</label>
+        <textarea id="ex-obs" placeholder="Uso de anticoagulante/antiagregante, comorbidades relevantes, etc." oninput="renderExame()"></textarea>
+
+        <div class="btn-row">
+          <button class="btn btn-primary" onclick="copyPreview('exame')"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Copiar texto</button>
+          <button class="btn" onclick="window.print()">Imprimir</button>
+        </div>
+      </div>
+    </div>
+    <div class="preview-wrap">
+      <div class="preview-label"><span>Pré-visualização</span><span>Solicitação de exame</span></div>
+      <div class="preview" id="preview-exame"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= TCLE ================= -->
+<div class="panel" id="panel-tcle">
+  <div class="page-header">
+    <div class="page-eyebrow">Documento</div>
+    <div class="page-title">Termo de consentimento livre e esclarecido</div>
+    <div class="page-sub">Texto oficial do Serviço de Proctologia (HCPA), preenchido a partir dos modelos MED-316FE / 317FE / 318FE.</div>
+  </div>
+  <div class="grid-2">
+    <div>
+      <div class="card">
+        <div class="card-title">Tipo de termo</div>
+        <select id="tc-tipo" onchange="renderTcle()">
+          <option value="orificial">Cirurgia orificial (MED-316FE)</option>
+          <option value="convencional">Cirurgia convencional (MED-317FE)</option>
+          <option value="endoscopico">Procedimento endoscópico (MED-318FE)</option>
+        </select>
+
+        <div class="check-row">
+          <input type="checkbox" id="tc-jeova" onchange="renderTcle()">
+          <span>Paciente Testemunha de Jeová (recusa de hemoderivados)</span>
+        </div>
+
+        <div class="row2">
+          <div><label>Nome do paciente</label><input type="text" id="tc-paciente" oninput="renderTcle()"></div>
+          <div><label>Nº de registro</label><input type="text" id="tc-registro" oninput="renderTcle()"></div>
+        </div>
+        <div class="row2">
+          <div><label>Médico responsável (Dr(a).)</label><input type="text" id="tc-medico" oninput="renderTcle()"></div>
+          <div><label>CRM</label><input type="text" id="tc-crm" oninput="renderTcle()"></div>
+        </div>
+        <label>Procedimento proposto</label>
+        <input type="text" id="tc-procedimento" placeholder="Ex.: hemorroidectomia" oninput="renderTcle()">
+
+        <div id="tc-indicacao-wrap">
+          <label>Indicação / diagnóstico (tratamento para...)</label>
+          <input type="text" id="tc-indicacao" placeholder="Ex.: doença hemorroidária grau III" oninput="renderTcle()">
+        </div>
+
+        <div id="tc-alternativas-wrap" style="display:none;">
+          <label>Alternativas terapêuticas já informadas</label>
+          <input type="text" id="tc-alternativas" placeholder="Ex.: tratamento clínico conservador" oninput="renderTcle()">
+        </div>
+
+        <label>Outros riscos específicos (opcional)</label>
+        <textarea id="tc-riscos" placeholder="Riscos adicionais a especificar, se pertinente" oninput="renderTcle()"></textarea>
+
+        <div class="row3">
+          <div><label>Data</label><input type="date" id="tc-data" oninput="renderTcle()"></div>
+          <div><label>Hora</label><input type="text" id="tc-hora" placeholder="hh:mm" oninput="renderTcle()"></div>
+          <div><label>Grau de parentesco (se responsável)</label><input type="text" id="tc-parentesco" oninput="renderTcle()"></div>
+        </div>
+
+        <div class="btn-row">
+          <button class="btn btn-primary" onclick="copyPreview('tcle')">Copiar texto</button>
+          <button class="btn" onclick="window.print()">Imprimir</button>
+        </div>
+      </div>
+    </div>
+    <div class="preview-wrap">
+      <div class="preview-label"><span>Pré-visualização</span><span id="tc-doc-label">TCLE</span></div>
+      <div class="preview" id="preview-tcle"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= RECEITUARIO ================= -->
+<div class="panel" id="panel-receituario">
+  <div class="page-header">
+    <div class="page-eyebrow">Documento</div>
+    <div class="page-title">Receituário</div>
+    <div class="page-sub">Modelos padrão de alta e estrutura para condutas conservadoras — doses e fármacos de tratamento conservador ficam em aberto para conferência do preceptor.</div>
+  </div>
+  <div class="grid-2">
+    <div>
+      <div class="card">
+        <div class="card-title">Modelo</div>
+        <select id="rx-tipo" onchange="renderReceituario()">
+          <option value="alta">Alta hospitalar — pós-operatório (padrão do serviço)</option>
+          <option value="preparo">Preparo de cólon (colonoscopia)</option>
+          <option value="hemorroida">Doença hemorroidária — tratamento conservador</option>
+          <option value="fissura">Fissura anal — tratamento conservador</option>
+          <option value="constipacao">Constipação — tratamento conservador</option>
+        </select>
+
+        <div class="row2">
+          <div><label>Nome do paciente</label><input type="text" id="rx-nome" oninput="renderReceituario()"></div>
+          <div><label>Registro</label><input type="text" id="rx-registro" oninput="renderReceituario()"></div>
+        </div>
+
+        <div id="rx-alta-opts">
+          <div class="check-row"><input type="checkbox" id="rx-dor" checked onchange="renderReceituario()"><span>Incluir analgesia (dipirona + paracetamol)</span></div>
+          <div class="check-row"><input type="checkbox" id="rx-nausea" checked onchange="renderReceituario()"><span>Incluir antiemético (metoclopramida)</span></div>
+          <div class="check-row"><input type="checkbox" id="rx-especial" onchange="renderReceituario()"><span>Incluir receituário especial (tramadol — dor forte)</span></div>
+        </div>
+
+        <div id="rx-conservador-opts" style="display:none;">
+          <div class="alert"><b>Atenção:</b> este serviço ainda não me informou o esquema medicamentoso padronizado para esta condição. Os campos abaixo ficam em branco para o médico preencher — não preencho posologia por conta própria.</div>
+          <label>Medicação 1 (nome, apresentação, posologia)</label>
+          <input type="text" id="rx-med1" placeholder="A preencher pelo médico responsável" oninput="renderReceituario()">
+          <label>Medicação 2 (opcional)</label>
+          <input type="text" id="rx-med2" placeholder="A preencher pelo médico responsável" oninput="renderReceituario()">
+          <label>Medidas não farmacológicas a reforçar</label>
+          <div class="chip-group" id="rx-medidas"></div>
+        </div>
+
+        <div id="rx-preparo-opts" style="display:none;">
+          <div class="alert"><b>Atenção:</b> o laxante/solução e a posologia do preparo intestinal não constam nos protocolos enviados — preencha conforme o "papel de preparo" já usado pela equipe.</div>
+          <label>Solução / laxante do preparo</label>
+          <input type="text" id="rx-preparo-produto" placeholder="A preencher pelo médico responsável" oninput="renderReceituario()">
+          <label>Data e horário do exame</label>
+          <div class="row2">
+            <input type="date" id="rx-preparo-data" oninput="renderReceituario()">
+            <input type="text" id="rx-preparo-hora" placeholder="hh:mm" oninput="renderReceituario()">
+          </div>
+        </div>
+
+        <label>Data</label>
+        <input type="date" id="rx-data" oninput="renderReceituario()">
+
+        <div class="btn-row">
+          <button class="btn btn-primary" onclick="copyPreview('receituario')">Copiar texto</button>
+          <button class="btn" onclick="window.print()">Imprimir</button>
+        </div>
+      </div>
+    </div>
+    <div class="preview-wrap">
+      <div class="preview-label"><span>Pré-visualização</span><span>Receituário</span></div>
+      <div class="preview" id="preview-receituario"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= EVOLUCAO POS ALTA ================= -->
+<div class="panel" id="panel-alta">
+  <div class="page-header">
+    <div class="page-eyebrow">Documento</div>
+    <div class="page-title">Evolução pós-alta</div>
+    <div class="page-sub">Resumo de internação + campo de orientações, no formato padrão de alta do serviço.</div>
+  </div>
+  <div class="grid-2">
+    <div>
+      <div class="card">
+        <div class="card-title">Dados da alta</div>
+        <div class="row2">
+          <div><label>Nome do paciente</label><input type="text" id="al-nome" oninput="renderAlta()"></div>
+          <div><label>Registro</label><input type="text" id="al-registro" oninput="renderAlta()"></div>
+        </div>
+        <label>Resumo da internação (1 parágrafo)</label>
+        <textarea id="al-resumo" placeholder="Ex.: paciente internado para retossigmoidectomia em .../.../..., com anastomose grampeada e ileostomia de proteção, sem intercorrências no pós-operatório..." oninput="renderAlta()"></textarea>
+
+        <div class="check-row"><input type="checkbox" id="al-ostomia" onchange="renderAlta()"><span>Paciente com ostomia (incluir cuidados de estomia)</span></div>
+
+        <label>Retorno ambulatorial</label>
+        <div class="row2">
+          <input type="date" id="al-retorno-data" oninput="renderAlta()">
+          <input type="text" id="al-retorno-local" placeholder="Zona 15 / horário" oninput="renderAlta()">
+        </div>
+
+        <label>Orientações adicionais (opcional)</label>
+        <textarea id="al-extra" placeholder="Alguma orientação específica deste caso" oninput="renderAlta()"></textarea>
+
+        <div class="btn-row">
+          <button class="btn btn-primary" onclick="copyPreview('alta')">Copiar texto</button>
+          <button class="btn" onclick="window.print()">Imprimir</button>
+        </div>
+      </div>
+    </div>
+    <div class="preview-wrap">
+      <div class="preview-label"><span>Pré-visualização</span><span>Evolução de alta</span></div>
+      <div class="preview" id="preview-alta"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= RESUMO CLINICO ================= -->
+<div class="panel" id="panel-resumo">
+  <div class="page-header">
+    <div class="page-eyebrow">Documento</div>
+    <div class="page-title">Encaminhamento / resumo clínico</div>
+    <div class="page-sub">Estrutura de evolução ambulatorial do serviço: identificação, atual, subjetivo, objetivo, impressão e conduta.</div>
+  </div>
+  <div class="grid-2">
+    <div>
+      <div class="card">
+        <div class="card-title">Identificação</div>
+        <div class="row2">
+          <div><label>Nome</label><input type="text" id="rs-nome" oninput="renderResumo()"></div>
+          <div><label>Idade</label><input type="text" id="rs-idade" oninput="renderResumo()"></div>
+        </div>
+        <div class="row2">
+          <div><label>Procedência</label><input type="text" id="rs-procedencia" oninput="renderResumo()"></div>
+          <div><label>Profissão</label><input type="text" id="rs-profissao" oninput="renderResumo()"></div>
+        </div>
+        <div class="row2">
+          <div><label>Estado civil</label><input type="text" id="rs-estadocivil" oninput="renderResumo()"></div>
+          <div><label>Registro</label><input type="text" id="rs-registro" oninput="renderResumo()"></div>
+        </div>
+        <label>Comorbidades / tratamentos em curso</label>
+        <textarea id="rs-comorbidades" oninput="renderResumo()"></textarea>
+        <label>Medicações de uso contínuo</label>
+        <textarea id="rs-medicacoes" placeholder="Sempre questionar uso de anticoagulante/antiagregante (AAS, clopidogrel, varfarina, rivaroxabana)" oninput="renderResumo()"></textarea>
+        <div class="row2">
+          <div><label>Alergias</label><input type="text" id="rs-alergias" oninput="renderResumo()"></div>
+          <div><label>Tabagismo / etilismo</label><input type="text" id="rs-tabagismo" oninput="renderResumo()"></div>
+        </div>
+        <div class="row2">
+          <div><label>Cirurgias prévias</label><input type="text" id="rs-cirurgias" oninput="renderResumo()"></div>
+          <div><label>Hist. familiar de CCR</label><input type="text" id="rs-hf" oninput="renderResumo()"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Atual</div>
+        <label>Motivo do acompanhamento</label>
+        <textarea id="rs-motivo" oninput="renderResumo()"></textarea>
+        <label>Colonoscopia (local, data, achados, AP se houver)</label>
+        <textarea id="rs-colono" oninput="renderResumo()"></textarea>
+        <label>RSCF (local, data, achados)</label>
+        <textarea id="rs-rscf" oninput="renderResumo()"></textarea>
+        <label>TC / RNM de estadiamento</label>
+        <textarea id="rs-tc" oninput="renderResumo()"></textarea>
+        <div class="row2">
+          <div><label>CEA (mês/ano)</label><input type="text" id="rs-cea" oninput="renderResumo()"></div>
+          <div><label>Perda ponderal</label><input type="text" id="rs-peso" oninput="renderResumo()"></div>
+        </div>
+        <label>Tratamentos realizados (neo/adjuvância, cirurgia, AP da peça)</label>
+        <textarea id="rs-tratamentos" oninput="renderResumo()"></textarea>
+        <label>Seguimento / follow-up</label>
+        <textarea id="rs-seguimento" oninput="renderResumo()"></textarea>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Subjetivo e objetivo</div>
+        <label>Subjetivo (acompanhante, queixas, hábito intestinal, sangramento, etc.)</label>
+        <textarea id="rs-subjetivo" oninput="renderResumo()"></textarea>
+        <label>Estado geral / abdome</label>
+        <textarea id="rs-eg" oninput="renderResumo()"></textarea>
+        <label>Inspeção anal (IA)</label>
+        <textarea id="rs-ia" oninput="renderResumo()"></textarea>
+        <label>Toque retal (TR)</label>
+        <textarea id="rs-tr" oninput="renderResumo()"></textarea>
+        <label>Anuscopia</label>
+        <textarea id="rs-anusc" oninput="renderResumo()"></textarea>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Impressão e conduta</div>
+        <label>Impressão diagnóstica (HD)</label>
+        <textarea id="rs-hd" oninput="renderResumo()"></textarea>
+        <label>Conduta (retorno, exames solicitados, receitas)</label>
+        <textarea id="rs-conduta" oninput="renderResumo()"></textarea>
+        <div class="row2">
+          <div><label>Doutorando / residente</label><input type="text" id="rs-doutorando" oninput="renderResumo()"></div>
+          <div><label>Discutido com (preceptor)</label><input type="text" id="rs-preceptor" oninput="renderResumo()"></div>
+        </div>
+        <div class="btn-row">
+          <button class="btn btn-primary" onclick="copyPreview('resumo')">Copiar texto</button>
+          <button class="btn" onclick="window.print()">Imprimir</button>
+        </div>
+      </div>
+    </div>
+    <div class="preview-wrap">
+      <div class="preview-label"><span>Pré-visualização</span><span>Evolução ambulatorial</span></div>
+      <div class="preview" id="preview-resumo"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= ORIENTACOES ================= -->
+<div class="panel" id="panel-orientacoes">
+  <div class="page-header">
+    <div class="page-eyebrow">Documento</div>
+    <div class="page-title">Orientações ao paciente</div>
+    <div class="page-sub">Textos em linguagem simples, prontos para entregar ou ler ao paciente.</div>
+  </div>
+  <div class="grid-2">
+    <div>
+      <div class="card">
+        <div class="card-title">Situação</div>
+        <select id="or-tipo" onchange="renderOrientacoes()">
+          <option value="pos-orificial">Pós-operatório de cirurgia orificial (hemorroida, fissura, fístula)</option>
+          <option value="pos-convencional">Pós-operatório de cirurgia convencional / ostomia</option>
+          <option value="pre-colono">Preparo para colonoscopia / RSCF</option>
+          <option value="dieta">Dieta laxativa / rica em fibras</option>
+          <option value="banho-assento">Banho de assento — como fazer</option>
+        </select>
+        <div class="row2">
+          <div><label>Nome do paciente (opcional)</label><input type="text" id="or-nome" oninput="renderOrientacoes()"></div>
+          <div><label>Data de retorno (opcional)</label><input type="date" id="or-retorno" oninput="renderOrientacoes()"></div>
+        </div>
+        <div class="btn-row">
+          <button class="btn btn-primary" onclick="copyPreview('orientacoes')">Copiar texto</button>
+          <button class="btn" onclick="window.print()">Imprimir</button>
+        </div>
+      </div>
+    </div>
+    <div class="preview-wrap">
+      <div class="preview-label"><span>Pré-visualização</span><span>Orientações</span></div>
+      <div class="preview" id="preview-orientacoes"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= ROTINA DO SERVICO ================= -->
+<div class="panel" id="panel-rotina">
+  <div class="page-header">
+    <div class="page-eyebrow">Base de conhecimento</div>
+    <div class="page-title">Rotina do serviço</div>
+    <div class="page-sub">Agenda semanal, checklist de agendamento e contatos — direto do manual do serviço.</div>
+  </div>
+
+  <div class="card kb-section">
+    <h3>Equipe</h3>
+    <p>Professores: Prof. Paulo Contu, Prof. Daniel Damin. Contratados: Dr. Anderson Lazzaron, Dr. Claudio Tarta, Dr. Lucas Aita. Residentes: R2 Camila, R1 Thaina.</p>
+    <p>Round: quartas-feiras às 14h, sala 600, em frente aos elevadores centrais, com toda a equipe.</p>
+  </div>
+
+  <div class="card kb-section">
+    <h3>Agenda semanal</h3>
+    <table class="ref-table">
+      <tr><th></th><th>Segunda</th><th>Terça</th><th>Quarta</th><th>Quinta</th><th>Sexta</th></tr>
+      <tr><td><b>Manhã</b></td><td>Andar 06h<br>Bloco 07h</td><td>Andar 07h<br>Ambu 08h</td><td>Andar 06h<br>Bloco 07h</td><td>Andar 06h<br>Bloco 07h</td><td>Andar 07h<br>Ambu 08h</td></tr>
+      <tr><td><b>Tarde</b></td><td>CCA 13h</td><td>CCA 13h</td><td>Round 14h</td><td>Bloco 13h</td><td>CCA 13h</td></tr>
+      <tr><td><b>Noite</b></td><td>—</td><td>—</td><td>Ambu 16h</td><td>—</td><td>—</td></tr>
+    </table>
+    <p>Ambulatórios Zona 15: terça 8h, quarta 16h, sexta 8h. Colonoscopias/RSCF no CCA: segunda, terça e sexta, das 13h às 19h. Bloco cirúrgico: segunda e quarta 7-13h; quinta 7-19h. Discussão de oncologia: sempre terça de manhã.</p>
+  </div>
+
+  <div class="card kb-section" id="kb-contatos">
+    <h3>Contatos e ramais</h3>
+    <table class="ref-table">
+      <tr><th>Serviço</th><th>Ramal / observação</th></tr>
+      <tr><td>Tomografia e ressonância</td><td>Ramal 8325 — agendar data/horário. Para RNM às vezes só se agenda o mês e a radiologia liga para o paciente.</td></tr>
+      <tr><td>TCLEs (se acabarem na pasta)</td><td>Intranet → Assistência → Termos de consentimento → Proctologia</td></tr>
+    </table>
+  </div>
+
+  <div class="card kb-section">
+    <h3>Checklist — retorno ambulatorial</h3>
+    <ul>
+      <li>Não dar retorno na quarta-feira, salvo casos excepcionais.</li>
+      <li>Sempre com data já definida; paciente passa na recepção para agendar.</li>
+      <li>Anotar na agenda. Teleconsulta: somente quarta-feira, 16h.</li>
+    </ul>
+  </div>
+
+  <div class="card kb-section">
+    <h3>Checklist — colonoscopia</h3>
+    <ul>
+      <li>Segunda-feira sem anestesista: apenas paciente saudável, colono fácil, sem polipectomia/mucosectomia prevista.</li>
+      <li>Retorno em 3 semanas (passar na recepção).</li>
+      <li>Preparo intestinal (passar na recepção e agendar teleconsulta com a enfermagem).</li>
+      <li>Termo de consentimento (endoscópico).</li>
+      <li>Papel do agendamento.</li>
+    </ul>
+  </div>
+
+  <div class="card kb-section">
+    <h3>Checklist — RSCF</h3>
+    <ul>
+      <li>Escrever ao lado do nome se com ou sem sedação.</li>
+      <li>Não agendar 2 RSCF com sedação no mesmo dia. Com sedação apenas segunda e terça-feira.</li>
+      <li>Jejum apenas se com sedação.</li>
+      <li>Retorno em 3 semanas, papel de preparo intestinal, termo, papel do agendamento.</li>
+    </ul>
+  </div>
+
+  <div class="card kb-section">
+    <h3>Checklist — cirurgias</h3>
+    <ul>
+      <li><b>Bloco cirúrgico:</b> AIH, termo (convencional ou orificial). Se interna 1-2 dias antes: chegar às 13h no setor de internação com acompanhante, entrada pelo bloco C (fins de semana: entrada ao lado da farmácia São João).</li>
+      <li><b>CCA (bloquinho):</b> AIH, termo orificial. Chegar às 12h com acompanhante e documento, entrada pelo bloco C, jejum de 8h incluindo água.</li>
+      <li>Sempre questionar uso de anticoagulante/antiagregante e conferir com o preceptor se e quando suspender.</li>
+    </ul>
+  </div>
+</div>
+
+</div>
+
+<div class="toast" id="toast">Copiado!</div>
+
+<script>
+function goPanel(id){
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  const nav=document.querySelector('.nav-item[data-panel="'+id+'"]');
+  if(nav) nav.classList.add('active');
+  document.getElementById('panel-'+id).classList.add('active');
+  window.scrollTo(0,0);
+}
+document.querySelectorAll('.nav-item[data-panel]').forEach(n=>{
+  n.addEventListener('click',()=>goPanel(n.getAttribute('data-panel')));
+});
+
+function toast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg;t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),1600);
+}
+function copyPreview(id){
+  const el=document.getElementById('preview-'+id);
+  const text=el.innerText;
+  navigator.clipboard.writeText(text).then(()=>toast('Texto copiado')).catch(()=>toast('Não foi possível copiar'));
+}
+function fmtDate(v){
+  if(!v) return '____/____/______';
+  const [y,m,d]=v.split('-');
+  return d+'/'+m+'/'+y;
+}
+function fallback(v,ph){ return v && v.trim() ? v : ph; }
+
+/* ---------- chips (multi-select helper) ---------- */
+function makeChips(containerId, options, multi, onChange){
+  const c=document.getElementById(containerId);
+  c.innerHTML='';
+  c.dataset.selected='[]';
+  options.forEach(opt=>{
+    const d=document.createElement('div');
+    d.className='chip';
+    d.textContent=opt;
+    d.onclick=()=>{
+      let sel=JSON.parse(c.dataset.selected);
+      if(multi){
+        if(sel.includes(opt)) sel=sel.filter(x=>x!==opt); else sel.push(opt);
+      } else {
+        sel=sel.includes(opt)?[]:[opt];
+      }
+      c.dataset.selected=JSON.stringify(sel);
+      c.querySelectorAll('.chip').forEach(ch=>ch.classList.toggle('selected',sel.includes(ch.textContent)));
+      onChange();
+    };
+    c.appendChild(d);
+  });
+}
+function chipsSelected(containerId){
+  return JSON.parse(document.getElementById(containerId).dataset.selected||'[]');
+}
+
+/* ================= PEDIDO DE EXAMES ================= */
+const indicacoesPorTipo={
+  colono:['Sangramento retal','Rastreamento de CCR','Anemia a esclarecer','Alteração do hábito intestinal','Dor abdominal','Vigilância pós-polipectomia','Vigilância pós-operatória oncológica','Investigação de doença inflamatória intestinal'],
+  rscf:['Sangramento retal baixo','Tenesmo','Avaliação de lesão em reto/canal anal','Reavaliação pós-tratamento','Investigação de constipação/diarreia crônica'],
+  lab:['Avaliação pré-operatória de rotina','Paciente em uso de anticoagulante/antiagregante','Comorbidade a investigar antes da cirurgia'],
+  imagem:['Estadiamento inicial de neoplasia colorretal','Seguimento oncológico pós-tratamento','Investigação de massa/lesão suspeita','Avaliação de resposta à neoadjuvância']
+};
+makeChips('ex-indicacoes', indicacoesPorTipo.colono, true, renderExame);
+makeChips('ex-sedacao', ['Com sedação','Sem sedação'], false, renderExame);
+
+document.getElementById('ex-tipo').addEventListener('change', ()=>{
+  const tipo=document.getElementById('ex-tipo').value;
+  makeChips('ex-indicacoes', indicacoesPorTipo[tipo], true, renderExame);
+  document.getElementById('ex-extra-rscf').style.display = tipo==='rscf' ? 'block':'none';
+  document.getElementById('ex-extra-colono').style.display = tipo==='colono' ? 'block':'none';
+  document.getElementById('ex-extra-cirurgia').style.display = tipo==='lab' ? 'block':'none';
+});
+
+function renderExame(){
+  const tipo=document.getElementById('ex-tipo').value;
+  const nome=document.getElementById('ex-nome').value;
+  const registro=document.getElementById('ex-registro').value;
+  const idade=document.getElementById('ex-idade').value;
+  const medico=document.getElementById('ex-medico').value;
+  const indic=chipsSelected('ex-indicacoes');
+  const obs=document.getElementById('ex-obs').value;
+  let titulo='', corpo='';
+
+  if(tipo==='colono'){
+    titulo='SOLICITAÇÃO DE COLONOSCOPIA';
+    const perfil=document.getElementById('ex-perfil-colono').value;
+    corpo = 'Solicito realização de colonoscopia'+(indic.length?' para investigação/seguimento de: '+indic.join(', ').toLowerCase()+'.':'.')+'\n\n'
+      + 'Justificativa clínica: exame indicado com base no quadro apresentado pelo paciente'+(indic.length?' ('+indic.join(', ').toLowerCase()+')':'')+'.\n\n'
+      + (perfil==='facil' ? 'Observação de agendamento: paciente compatível com colonoscopia de segunda-feira sem anestesista (colono fácil, sem polipectomia/mucosectomia prevista).\n\n' : perfil==='complexo' ? 'Observação de agendamento: caso necessita anestesista — não agendar na segunda-feira sem anestesista.\n\n' : '')
+      + 'Checklist do agendamento: retorno ambulatorial em 3 semanas; preparo intestinal (agendar teleconsulta com enfermagem); termo de consentimento (procedimento endoscópico); papel do agendamento.\n'
+      + '*** Orientar sempre sobre risco de sangramento e perfuração intestinal.';
+  } else if(tipo==='rscf'){
+    titulo='SOLICITAÇÃO DE RETOSSIGMOIDOSCOPIA FLEXÍVEL (RSCF)';
+    const sed=chipsSelected('ex-sedacao')[0]||'a definir';
+    corpo = 'Solicito realização de retossigmoidoscopia flexível'+(indic.length?' para investigação de: '+indic.join(', ').toLowerCase()+'.':'.')+'\n\n'
+      + 'Sedação: '+sed+'.\n\n'
+      + 'Justificativa clínica: exame indicado com base no quadro apresentado pelo paciente'+(indic.length?' ('+indic.join(', ').toLowerCase()+')':'')+'.\n\n'
+      + 'Checklist do agendamento: orientações impressas de dieta e laxante; retorno ambulatorial em 3 semanas; termo de consentimento (procedimento endoscópico); papel do agendamento. Jejum apenas se com sedação. Com sedação: agendar apenas segunda ou terça-feira, e não mais de um RSCF com sedação no mesmo dia.';
+  } else if(tipo==='lab'){
+    titulo='SOLICITAÇÃO DE EXAMES PRÉ-OPERATÓRIOS';
+    const cirurgia=document.getElementById('ex-cirurgia-proposta').value;
+    corpo = 'Solicito avaliação pré-operatória para paciente com proposta de: '+fallback(cirurgia,'[cirurgia proposta]')+'.\n\n'
+      + 'Exames solicitados: hemograma completo, coagulograma, tipagem sanguínea, glicemia, função renal (ureia/creatinina), eletrólitos (Na/K), eletrocardiograma.\n\n'
+      + 'Justificativa clínica: avaliação pré-operatória de rotina'+(indic.length?', com atenção a: '+indic.join(', ').toLowerCase()+'.':'.')
+      + '\n\nAtenção: sempre questionar uso de anticoagulante/antiagregante (AAS, clopidogrel, varfarina, rivaroxabana) e conferir com o preceptor se e quando suspender.';
+  } else if(tipo==='imagem'){
+    titulo='SOLICITAÇÃO DE EXAME DE IMAGEM (TC / RNM)';
+    corpo = 'Solicito tomografia computadorizada / ressonância magnética'+(indic.length?' para: '+indic.join(', ').toLowerCase()+'.':'.')+'\n\n'
+      + 'Justificativa clínica: avaliação de estadiamento/seguimento oncológico conforme quadro clínico do paciente.\n\n'
+      + 'Agendamento: ligar no ramal 8325 para marcar data e horário. Para RNM, pode ser necessário agendar apenas o mês, e o setor de radiologia entrará em contato com o paciente.';
+  }
+
+  if(obs) corpo += '\n\nObservações: '+obs;
+
+  const html = '<span class="doc-title">'+titulo+'</span>'
+    + '<span class="doc-sub">Serviço de Proctologia — HCPA/UFRGS</span>'
+    + 'Paciente: '+fallback(nome,'______________________________')+'   |   Registro: '+fallback(registro,'__________')+'   |   Idade: '+fallback(idade,'____')+'\n'
+    + 'Médico solicitante: '+fallback(medico,'______________________________')+'\n\n'
+    + corpo;
+  document.getElementById('preview-exame').innerHTML=html;
+}
+renderExame();
+
+/* ================= TCLE ================= */
+const tcleBase={
+  orificial:{
+    label:'Cirurgia orificial — MED-316FE',
+    intro:(m,proc,ind)=>'Eu, abaixo assinado(a), autorizo o(a) Dr(a). '+m+', equipe médica e assistentes, no Hospital de Clínicas de Porto Alegre, a realizarem o procedimento proposto — '+proc+' — como forma de tratamento para '+ind+'. O(a) médico(a) explicou-me de forma clara a natureza e os objetivos do procedimento e foi dada oportunidade de fazer perguntas, sendo todas elas respondidas completa e satisfatoriamente.\nSei que este procedimento médico não é isento de riscos, já que além daquelas complicações possíveis durante a cirurgia existem outras que podem ocorrer no pós-operatório imediato ou tardio.\nOs possíveis riscos associados a este procedimento foram esclarecidos e são os seguintes:',
+    riscos:['Complicações técnicas durante a cirurgia que impeçam a sua realização.','Suspensão da cirurgia por impossibilidade da realização da anestesia ou por condições técnicas ou clínicas surgidas imediatamente antes do ato cirúrgico.','Dor no local da cirurgia requerendo medicamentos analgésicos.','Possibilidade de edema, hematoma, saída de secreções e/ou infecção no local da cirurgia requerendo tratamento futuro.','Demora ou atraso na cicatrização da ferida operatória (podendo se prolongar por meses).','Sangramento, podendo ser necessária a transfusão de sangue e derivados.','Disfunção urinária: dificuldade para urinar com necessidade de sondagem da bexiga, podendo persistir por período longo (meses) ou mesmo ser definitivo.','Estreitamento do ânus, com consequente dificuldade para eliminar as fezes, podendo levar à necessidade de novas operações corretivas.','Ostomia (bolsa na barriga onde desembocará o intestino e onde serão coletadas as fezes), podendo ser definitiva e irreversível, ou temporária e reversível conforme a evolução do caso.','Risco de morte em consequência de complicações da cirurgia, principalmente por infecção grave no local, ou problemas relacionados a doenças prévias.'],
+    docTitle:'CIRURGIA ORIFICIAL',
+    codigo:'MED-316FE',
+    codigoJeova:'MED-619FE'
+  },
+  convencional:{
+    label:'Cirurgia convencional — MED-317FE',
+    intro:(m,proc,ind)=>'Eu, abaixo assinado(a), autorizo o(a) Dr(a). '+m+', equipe médica e assistentes, no Hospital de Clínicas de Porto Alegre, a realizarem o procedimento proposto — '+proc+' — como forma de tratamento para '+ind+'. O(a) médico(a) explicou-me de forma clara a natureza e os objetivos do procedimento e foi dada oportunidade de fazer perguntas, sendo todas elas respondidas completa e satisfatoriamente.\nSei que este procedimento médico não é isento de riscos, já que além daquelas complicações possíveis durante a cirurgia existem outras que podem ocorrer no pós-operatório imediato ou tardio.\nOs possíveis riscos associados a este procedimento foram esclarecidos e são os seguintes:',
+    riscos:['Complicações técnicas durante a cirurgia que impeçam a sua realização.','Suspensão da cirurgia por impossibilidade da realização da anestesia ou por condições técnicas ou clínicas surgidas imediatamente antes do ato cirúrgico.','Dor na região do corte cirúrgico requerendo medicamentos analgésicos.','Possibilidade de permanecer com um dreno para drenar possíveis coleções internas de líquido, sangue ou urina.','Possibilidade de edema, hematoma, saída de secreções e/ou infecção na incisão cirúrgica requerendo tratamento futuro.','Cicatrização esteticamente inadequada por fatores individuais (quelóide, cicatriz hipertrófica, etc).','Sangramento, podendo ser necessária a transfusão de sangue e derivados.','Disfunção urinária: dificuldade para urinar com necessidade de sondagem da bexiga, podendo persistir por período longo (meses) ou mesmo ser definitivo.','Disfunção sexual: alteração na potência sexual com problemas de ereção ou incapacidade de ejaculação, podendo ser irreversíveis.','Ostomia (bolsa na barriga onde desembocará o intestino e onde serão coletadas as fezes), podendo ser definitiva e irreversível, ou temporária e reversível conforme a evolução do caso.','Risco de morte em consequência de complicações da cirurgia, principalmente por infecção grave abdominal, ou problemas relacionados a doenças prévias.'],
+    alternativas:(alt)=>'Fui informado(a) também sobre alternativas terapêuticas ao tratamento proposto, incluindo '+alt+'.',
+    docTitle:'CIRURGIA CONVENCIONAL',
+    codigo:'MED-317FE',
+    codigoJeova:'MED-617FE'
+  },
+  endoscopico:{
+    label:'Procedimento endoscópico — MED-318FE',
+    intro:(m,proc,ind)=>'Eu, abaixo assinado(a), autorizo o(a) Dr(a). '+m+', equipe médica e assistentes, no Hospital de Clínicas de Porto Alegre, a realizarem o procedimento proposto — '+proc+'. O(a) médico(a) explicou-me de forma clara a natureza e os objetivos do procedimento e foi dada oportunidade de fazer perguntas, sendo todas elas respondidas completa e satisfatoriamente.\nSei que este procedimento médico não é isento de riscos, já que além daquelas complicações possíveis durante a sua realização existem outras que podem ocorrer no pós-operatório imediato ou tardio.\nOs possíveis riscos associados a este procedimento foram esclarecidos e são os seguintes:',
+    riscos:['Complicações técnicas durante o procedimento que impeçam a sua realização.','Suspensão do procedimento por condições técnicas ou clínicas surgidas imediatamente antes da sua realização.','Dor abdominal requerendo medicamentos analgésicos.','Sangramento, podendo ser necessária a transfusão de sangue e derivados, e eventualmente uma cirurgia com retirada da porção do intestino que está sangrando.','Perfuração do intestino com necessidade de uma cirurgia para corrigir o problema.','Ostomia (bolsa na barriga onde desembocará o intestino e onde serão coletadas as fezes), podendo ser definitiva e irreversível, ou temporária e reversível conforme a evolução do caso.','Risco de morte em consequência de complicações do exame ou por problemas relacionados a doenças prévias.'],
+    preparoNota:'Fui informado(a) também que para realização do exame é necessária uma preparação prévia que envolve a tomada de laxantes para limpeza do intestino e uma dieta especial por três dias. Os riscos desta preparação são pequenos, mas incluem a possibilidade de diarreia intensa e desidratação, principalmente se o paciente tomar quantidades pequenas de líquido neste período.',
+    docTitle:'PROCEDIMENTO ENDOSCÓPICO',
+    codigo:'MED-318FE',
+    codigoJeova:'MED-618FE'
+  }
+};
+const jeovaClause = 'Confirmo que, devido a minha convicção religiosa como Testemunha de Jeová, manifestei à equipe médica que recuso a utilização de sangue ou hemoderivados nos tratamentos médicos usuais. Neste sentido a equipe médica informou que irá tomar todas as medidas assistenciais necessárias para poder atender a esta minha restrição religiosa. Fui devidamente informado(a), no entanto, que durante a realização do procedimento, existe a possibilidade de intercorrências emergenciais que ofereçam risco à minha vida. Nestas situações excepcionais, estou ciente que a equipe médica, por dever ético e legal, utilizará de todos os meios disponíveis para manter a vida do paciente, inclusive com a transfusão de sangue ou de qualquer hemoderivado. Estas decisões serão tomadas diretamente pela equipe médica, com base em critérios técnicos e respaldadas pela necessidade de preservar a vida do paciente. Tais condutas seguirão os protocolos assistenciais estabelecidos para contextos emergenciais, caracterizados por sua excepcionalidade e gravidade.';
+
+document.getElementById('tc-tipo').addEventListener('change', ()=>{
+  document.getElementById('tc-alternativas-wrap').style.display = document.getElementById('tc-tipo').value==='convencional' ? 'block':'none';
+  document.getElementById('tc-indicacao-wrap').style.display = document.getElementById('tc-tipo').value==='endoscopico' ? 'none':'block';
+  renderTcle();
+});
+
+function renderTcle(){
+  const tipo=document.getElementById('tc-tipo').value;
+  const t=tcleBase[tipo];
+  const jeova=document.getElementById('tc-jeova').checked;
+  const paciente=document.getElementById('tc-paciente').value;
+  const registro=document.getElementById('tc-registro').value;
+  const medico=document.getElementById('tc-medico').value;
+  const crm=document.getElementById('tc-crm').value;
+  const proc=document.getElementById('tc-procedimento').value;
+  const ind=document.getElementById('tc-indicacao').value;
+  const alt=document.getElementById('tc-alternativas').value;
+  const outrosRiscos=document.getElementById('tc-riscos').value;
+  const data=document.getElementById('tc-data').value;
+  const hora=document.getElementById('tc-hora').value;
+  const parentesco=document.getElementById('tc-parentesco').value;
+
+  document.getElementById('tc-doc-label').textContent = t.docTitle + (jeova?' (Testemunhas de Jeová)':'');
+
+  let corpo = t.intro(fallback(medico,'______'), fallback(proc,'______'), fallback(ind,'______'));
+  corpo += '\n';
+  t.riscos.forEach((r,i)=>{ corpo += '    '+(i+1)+'. '+r+'\n'; });
+  corpo += '    '+(t.riscos.length+1)+'. Outros riscos (especificar quando pertinente): '+fallback(outrosRiscos,'______')+'.\n\n';
+  corpo += 'Estou ciente que a lista anterior pode não contemplar todos os riscos conhecidos ou possíveis de acontecer neste procedimento, mas é a lista com os riscos mais comuns.';
+  if(t.preparoNota){ corpo += ' '+t.preparoNota; }
+  corpo += '\n';
+  if(t.alternativas){ corpo += t.alternativas(fallback(alt,'tratamento clínico conservador'))+'\n'; }
+
+  const semTransfusao = jeova
+    ? 'Reconheço que durante o procedimento médico ou no período pós-operatório, ou mesmo durante a anestesia, novas condições possam requerer procedimentos diferentes ou adicionais daqueles descritos anteriormente neste consentimento. Assim sendo, autorizo a equipe médica a executar esses atos e outros procedimentos considerados necessários e desejáveis. Esta autorização estende-se a todas as condições que necessitarem de tratamento e não sejam do conhecimento da equipe médica até o momento em que o procedimento for iniciado.\n'+jeovaClause
+    : 'Reconheço que durante o procedimento médico ou no período pós-operatório, ou mesmo durante a anestesia, novas condições possam requerer procedimentos diferentes ou adicionais daqueles descritos anteriormente neste consentimento, incluindo transfusão de sangue e hemoderivados. Assim sendo, autorizo a equipe médica a executar esses atos e outros procedimentos considerados necessários e desejáveis. Esta autorização estende-se a todas as condições que necessitarem de tratamento e não sejam do conhecimento da equipe médica até o momento em que o procedimento for iniciado.';
+  corpo += '\n'+semTransfusao+'\n\n';
+
+  corpo += 'Autorizo também que qualquer órgão ou tecido removido cirurgicamente seja encaminhado para exames complementares, como parte dos procedimentos necessários para o esclarecimento diagnóstico ou tratamento.\n';
+  corpo += 'Concordo ainda com a administração dos anestésicos considerados necessários. Reconheço que sempre existem riscos para a vida e complicações com a anestesia.\n\n';
+  corpo += 'Autorizo igualmente que imagens do procedimento e exames complementares possam ser utilizados para fins científicos, incluindo apresentação de casos a acadêmicos ou médicos-residentes e apresentações em eventos médicos, sendo garantidos o anonimato e a confidencialidade dos dados. Da mesma forma estou ciente que profissionais devidamente qualificados nas funções de auditores, peritos médicos oficiais, avaliadores em programas de acreditação ou servidores públicos exercendo atividades regulatórias poderão ter acesso aos dados do prontuário, mantendo o compromisso de sigilo destas informações.\n\n';
+  corpo += 'Estou ciente também que o tratamento não se limita ao procedimento previsto, sendo que deverei retornar ao consultório/hospital nos dias determinados pela equipe médica, bem como informá-la imediatamente sobre possíveis alterações/problemas que possam surgir.\n\n';
+  corpo += 'CONCLUSÃO\n\n';
+  corpo += 'Diante do exposto, declaro estar de pleno acordo com o que consta neste documento e ciente que a obrigação do médico é utilizar todos os meios conhecidos na medicina, e disponíveis no local onde se realiza o tratamento, na busca da saúde do paciente. Fico ciente que eventuais resultados adversos podem ocorrer mesmo com os melhores cuidados técnicos aplicados. Assim, decidi conjuntamente com a equipe médica, que o tratamento proposto acima é a melhor indicação neste momento para o meu quadro clínico.\n';
+  corpo += 'Certifico que este formulário me foi explicado, que o li ou ele foi lido para mim e entendi o seu conteúdo.\n\n';
+  corpo += 'Data: '+fmtDate(data)+'     Hora: '+fallback(hora,'______')+'\n';
+  corpo += 'Nome (em letra de forma) do paciente ou responsável: '+fallback(paciente,'______________________________')+'\n';
+  corpo += 'Assinatura do paciente ou responsável: __________________________________\n';
+  corpo += 'Grau de parentesco do responsável: '+fallback(parentesco,'______')+'\n';
+  corpo += 'Assinatura e CRM do médico: '+fallback(medico,'______')+(crm?' — CRM '+crm:'')+'\n\n';
+  corpo += 'Apesar de seu médico poder dar-lhe todas as informações necessárias e aconselhar-lhe, você deve participar do processo de decisão sobre o tratamento e ter sua parcela de responsabilidade pela conduta adotada. Este formulário atesta sua aceitação do tratamento recomendado pelo seu médico.\n';
+  corpo += 'O médico deverá registrar a obtenção deste consentimento no Prontuário do Paciente, no item evolução.';
+
+  const html = '<span class="doc-title">TERMO DE CONSENTIMENTO LIVRE E ESCLARECIDO</span>'
+    + '<span class="doc-sub">Serviço de Proctologia — '+t.docTitle+(jeova?' — Testemunhas de Jeová':'')+'</span>'
+    + corpo
+    + '\n\nNome do Paciente: '+fallback(paciente,'______________________________')
+    + '\nNº do Registro: '+fallback(registro,'__________')
+    + '\n\n'+(jeova?t.codigoJeova:t.codigo)+' - gráfica hcpa - jun25';
+  document.getElementById('preview-tcle').innerHTML=html;
+}
+renderTcle();
+
+/* ================= RECEITUARIO ================= */
+makeChips('rx-medidas', ['Banho de assento','Dieta rica em fibras','Aumento de ingesta hídrica','Evitar esforço para evacuar','Higiene local após evacuações'], true, renderReceituario);
+
+document.getElementById('rx-tipo').addEventListener('change', ()=>{
+  const tipo=document.getElementById('rx-tipo').value;
+  document.getElementById('rx-alta-opts').style.display = tipo==='alta' ? 'block':'none';
+  document.getElementById('rx-conservador-opts').style.display = ['hemorroida','fissura','constipacao'].includes(tipo) ? 'block':'none';
+  document.getElementById('rx-preparo-opts').style.display = tipo==='preparo' ? 'block':'none';
+  renderReceituario();
+});
+
+function renderReceituario(){
+  const tipo=document.getElementById('rx-tipo').value;
+  const nome=document.getElementById('rx-nome').value;
+  const registro=document.getElementById('rx-registro').value;
+  const data=document.getElementById('rx-data').value;
+  let titulo='RECEITUÁRIO', corpo='';
+
+  if(tipo==='alta'){
+    titulo='RECEITUÁRIO — ALTA HOSPITALAR (PADRÃO DO SERVIÇO)';
+    corpo='RECEITUÁRIO SIMPLES\n\n';
+    if(document.getElementById('rx-dor').checked){
+      corpo+='Dipirona 500mg --- 01 caixa\nTomar 02 cp de 6/6h se dor ou febre\n\nParacetamol 750mg --- 01 caixa\nTomar 01 cp de 6/6h se dor ou febre\n\n';
+    }
+    if(document.getElementById('rx-nausea').checked){
+      corpo+='Metoclopramida 10mg --- 01 caixa\nTomar 01 cp de 8/8h se náuseas ou vômitos\n\n';
+    }
+    if(document.getElementById('rx-especial').checked){
+      corpo+='RECEITUÁRIO ESPECIAL\n\nTramadol 50mg --- 01 caixa\nTomar 01 cp de 6/6h se dor forte\n\n';
+    }
+  } else if(tipo==='preparo'){
+    titulo='RECEITUÁRIO — PREPARO DE CÓLON';
+    const produto=document.getElementById('rx-preparo-produto').value;
+    const pdata=document.getElementById('rx-preparo-data').value;
+    const phora=document.getElementById('rx-preparo-hora').value;
+    corpo='Preparo intestinal para exame agendado em '+fmtDate(pdata)+(phora?', às '+phora:'')+'.\n\n';
+    corpo+='Solução / laxante: '+fallback(produto,'[A PREENCHER PELO MÉDICO — ver papel de preparo padrão do ambulatório]')+'\n\n';
+    corpo+='Orientações gerais: dieta com resíduo reduzido nos dias que antecedem o exame, conforme papel de preparo entregue na recepção. Agendar teleconsulta com a enfermagem para orientação do preparo.';
+  } else {
+    const nomes={hemorroida:'DOENÇA HEMORROIDÁRIA',fissura:'FISSURA ANAL',constipacao:'CONSTIPAÇÃO'};
+    titulo='RECEITUÁRIO — TRATAMENTO CONSERVADOR ('+nomes[tipo]+')';
+    const med1=document.getElementById('rx-med1').value;
+    const med2=document.getElementById('rx-med2').value;
+    const medidas=chipsSelected('rx-medidas');
+    corpo='Medicação 1: '+fallback(med1,'[A PREENCHER PELO MÉDICO RESPONSÁVEL]')+'\n';
+    corpo+='Medicação 2: '+fallback(med2,'—')+'\n\n';
+    corpo+='Medidas não farmacológicas: '+(medidas.length?medidas.join(', '):'[selecionar ao lado]')+'.';
+  }
+
+  const html='<span class="doc-title">'+titulo+'</span>'
+    + '<span class="doc-sub">Serviço de Proctologia — HCPA/UFRGS</span>'
+    + 'Paciente: '+fallback(nome,'______________________________')+'   |   Registro: '+fallback(registro,'__________')+'\n'
+    + 'Data: '+fmtDate(data)+'\n\n'
+    + corpo;
+  document.getElementById('preview-receituario').innerHTML=html;
+}
+renderReceituario();
+
+/* ================= EVOLUCAO POS ALTA ================= */
+function renderAlta(){
+  const nome=document.getElementById('al-nome').value;
+  const registro=document.getElementById('al-registro').value;
+  const resumo=document.getElementById('al-resumo').value;
+  const ostomia=document.getElementById('al-ostomia').checked;
+  const retornoData=document.getElementById('al-retorno-data').value;
+  const retornoLocal=document.getElementById('al-retorno-local').value;
+  const extra=document.getElementById('al-extra').value;
+
+  let corpo = fallback(resumo,'[Resumo de um parágrafo sobre a internação — evolução, intercorrências, estado na alta]')+'\n\n';
+  corpo += 'ORIENTAÇÕES\n\n';
+  corpo += '- Evitar esforço físico intenso por 45 dias;\n';
+  corpo += '- Lavar ferida operatória 1x ao dia com água e sabão, deixar descoberta. Colocar gaze e micropore apenas se houver secreção. Os pontos serão retirados no consultório;\n';
+  corpo += '- Dieta rica em fibras, consumir aproximadamente 2 litros de água por dia;\n';
+  if(ostomia) corpo += '- Cuidados com a ostomia conforme orientações da enfermagem;\n';
+  corpo += '- Utilizar os medicamentos prescritos em caso de dor ou náuseas/vômitos;\n';
+  corpo += '- Retorno ambulatorial Coloproctologia em '+fmtDate(retornoData)+(retornoLocal?', '+retornoLocal:', Zona 15')+';\n';
+  corpo += '- Buscar emergência se dor intensa sem melhora, febre, piora do estado geral, náuseas e vômitos refratários ou outros sinais de alarme.';
+  if(extra) corpo += '\n\nOrientações específicas deste caso: '+extra;
+
+  const html='<span class="doc-title">EVOLUÇÃO DE ALTA HOSPITALAR</span>'
+    + '<span class="doc-sub">Serviço de Proctologia — HCPA/UFRGS</span>'
+    + 'Paciente: '+fallback(nome,'______________________________')+'   |   Registro: '+fallback(registro,'__________')+'\n\n'
+    + corpo;
+  document.getElementById('preview-alta').innerHTML=html;
+}
+renderAlta();
+
+/* ================= RESUMO CLINICO ================= */
+function renderResumo(){
+  const g=id=>document.getElementById(id).value;
+  let corpo = '# Coloproctologia #\n';
+  corpo += fallback(g('rs-nome'),'[Nome]')+', '+fallback(g('rs-idade'),'[idade]')+', '+fallback(g('rs-procedencia'),'[procedência]')+', '+fallback(g('rs-profissao'),'[profissão]')+', '+fallback(g('rs-estadocivil'),'[estado civil]')+'. Registro: '+fallback(g('rs-registro'),'[registro]')+'.\n\n';
+  corpo += '# Comorbidades: '+fallback(g('rs-comorbidades'),'—')+'\n';
+  corpo += '# Medicações de uso contínuo: '+fallback(g('rs-medicacoes'),'—')+'\n';
+  corpo += '# Alergias: '+fallback(g('rs-alergias'),'—')+'   |   Tabagismo/etilismo: '+fallback(g('rs-tabagismo'),'—')+'\n';
+  corpo += '# Cirurgias prévias: '+fallback(g('rs-cirurgias'),'—')+'\n';
+  corpo += '# História familiar de CCR: '+fallback(g('rs-hf'),'—')+'\n\n';
+
+  corpo += 'ATUAL:\n'+fallback(g('rs-motivo'),'[motivo do acompanhamento]')+'\n';
+  if(g('rs-colono')) corpo += '1. Colonoscopia: '+g('rs-colono')+'\n';
+  if(g('rs-rscf')) corpo += '2. RSCF: '+g('rs-rscf')+'\n';
+  if(g('rs-tc')) corpo += '3. TC/RNM de estadiamento: '+g('rs-tc')+'\n';
+  if(g('rs-cea')) corpo += '4. CEA: '+g('rs-cea')+'\n';
+  if(g('rs-peso')) corpo += '5. Perda ponderal: '+g('rs-peso')+'\n';
+  if(g('rs-tratamentos')) corpo += '\nTratamentos realizados: '+g('rs-tratamentos')+'\n';
+  if(g('rs-seguimento')) corpo += '\nSeguimento/follow-up: '+g('rs-seguimento')+'\n';
+
+  corpo += '\nSubjetivo:\n'+fallback(g('rs-subjetivo'),'—')+'\n';
+  corpo += '\nObjetivo:\n';
+  corpo += 'Estado geral / abdome: '+fallback(g('rs-eg'),'—')+'\n';
+  corpo += 'Inspeção anal (IA): '+fallback(g('rs-ia'),'—')+'\n';
+  corpo += 'Toque retal (TR): '+fallback(g('rs-tr'),'—')+'\n';
+  corpo += 'Anuscopia: '+fallback(g('rs-anusc'),'—')+'\n';
+
+  corpo += '\nImpressão:\n'+fallback(g('rs-hd'),'[hipótese diagnóstica]')+'\n';
+  corpo += '\nConduta:\n'+fallback(g('rs-conduta'),'[retorno / exames solicitados / receitas]')+'\n\n';
+  corpo += fallback(g('rs-doutorando'),'[Doutorando/Residente]')+'\n';
+  corpo += 'Discutido com: '+fallback(g('rs-preceptor'),'[Professor/Contratado]');
+
+  const html='<span class="doc-title">EVOLUÇÃO AMBULATORIAL — COLOPROCTOLOGIA</span>'
+    + '<span class="doc-sub">Serviço de Proctologia — HCPA/UFRGS</span>'
+    + corpo;
+  document.getElementById('preview-resumo').innerHTML=html;
+}
+renderResumo();
+
+/* ================= ORIENTACOES ================= */
+const orientacoesTextos={
+  'pos-orificial': (nome,retorno)=>
+`Olá${nome?', '+nome:''}! Aqui estão os cuidados para você em casa após a sua cirurgia.
+
+Ferida operatória
+- Lave o local 1 vez por dia com água e sabão neutro, no banho normal.
+- Depois de lavar, você pode deixar a região descoberta. Só use gaze e esparadrapo se estiver saindo secreção.
+- É normal ter um pouco de dor e leve sangramento nos primeiros dias.
+
+Banho de assento
+- Faça banho de assento com água morna (não quente), por 15 a 20 minutos, 2 a 3 vezes ao dia, principalmente após evacuar.
+- Não é necessário adicionar sal, antisséptico ou qualquer produto à água, a não ser que seu médico oriente.
+- Seque a região com toalha limpa, sem esfregar.
+
+Alimentação e evacuações
+- Coma alimentos ricos em fibras (frutas, verduras, cereais integrais) e beba bastante água, cerca de 2 litros por dia.
+- Isso ajuda a evitar prisão de ventre e evacuações muito duras, que podem machucar o local operado.
+- Evite fazer força para evacuar.
+
+Atividades
+- Evite esforço físico intenso (carregar peso, atividade física pesada) por 45 dias.
+- Os pontos, quando houver, serão retirados no consultório.
+
+Retorno
+- Volte ao ambulatório na data marcada${retorno?' ('+retorno+')':''}. Não falte ao retorno, mesmo que esteja se sentindo bem.
+
+Procure a emergência se: a dor for muito forte e não melhorar com o remédio, tiver febre, o sangramento for intenso, ou se tiver náusea e vômito que não param.`,
+
+  'pos-convencional': (nome,retorno)=>
+`Olá${nome?', '+nome:''}! Aqui estão os cuidados para você em casa após a sua cirurgia.
+
+Ferida operatória
+- Lave o local da cirurgia 1 vez por dia com água e sabão neutro.
+- Deixe a ferida descoberta depois de lavar. Só cubra com gaze se estiver saindo secreção.
+- Observe sinais de vermelhidão forte, inchaço ou pus, e avise a equipe se isso acontecer.
+
+Se você está com uma bolsinha (ostomia)
+- Siga as orientações que a enfermagem te ensinou sobre como trocar e cuidar da bolsinha.
+- Observe a cor e o aspecto do intestino que sai na bolsinha e avise se notar algo muito diferente do habitual.
+
+Alimentação
+- Tenha uma dieta rica em fibras (frutas, verduras, cereais integrais) e beba bastante água, cerca de 2 litros por dia.
+
+Atividades
+- Evite esforço físico intenso por 45 dias.
+
+Retorno
+- Volte ao ambulatório na data marcada${retorno?' ('+retorno+')':''}. É muito importante não faltar.
+
+Procure a emergência se: tiver dor forte que não melhora, febre, o abdome ficar muito distendido, ou náusea e vômitos que não param.`,
+
+  'pre-colono': (nome,retorno)=>
+`Olá${nome?', '+nome:''}! Aqui estão as orientações para o seu exame (colonoscopia ou retossigmoidoscopia).
+
+Preparo intestinal
+- Siga exatamente o papel de preparo que a recepção te entregou, com o laxante e os horários indicados pela equipe.
+- Beba bastante líquido durante o preparo, para não desidratar.
+- Se tiver dúvida sobre o preparo, ligue para o ambulatório ou converse na teleconsulta com a enfermagem.
+
+Dieta nos dias antes do exame
+- Siga a dieta com pouco resíduo (evitar grãos, sementes, alimentos muito fibrosos) conforme orientado no papel de preparo.
+
+No dia do exame
+- Se o exame for feito com sedação, é necessário jejum. Siga o horário de jejum informado pela equipe.
+- Leve um acompanhante, principalmente se for fazer sedação.
+
+Depois do exame
+- É normal sentir um pouco de distensão abdominal (gases) após o exame.
+- Você terá um retorno ambulatorial marcado para cerca de 3 semanas${retorno?' ('+retorno+')':''} para ver o resultado com a equipe.
+
+Procure a emergência se: sentir dor abdominal muito forte, o abdome ficar muito distendido e duro, ou tiver sangramento importante depois do exame.`,
+
+  'dieta': (nome,retorno)=>
+`Olá${nome?', '+nome:''}! Aqui vão algumas orientações sobre alimentação para ajudar seu intestino a funcionar melhor.
+
+O que priorizar
+- Frutas com casca e bagaço (quando possível), verduras cruas e cozidas, cereais integrais (aveia, granola, pão integral), leguminosas (feijão, lentilha).
+- Beba bastante água ao longo do dia, cerca de 2 litros, especialmente junto com alimentos ricos em fibra.
+
+Rotina
+- Tente ter um horário mais ou menos fixo para ir ao banheiro, sem pressa e sem fazer força.
+- Praticar uma caminhada leve todos os dias também ajuda o intestino a funcionar.
+
+O que evitar
+- Excesso de alimentos industrializados, muito processados ou com pouca fibra.
+- Segurar a vontade de evacuar por muito tempo.
+
+Se, mesmo seguindo essas orientações, você continuar com dificuldade para evacuar, converse com a equipe no seu retorno${retorno?' ('+retorno+')':''} — pode ser necessário um tratamento complementar.`,
+
+  'banho-assento': (nome,retorno)=>
+`Olá${nome?', '+nome:''}! Veja como fazer o banho de assento corretamente.
+
+Como fazer
+1. Encha uma bacia limpa (ou use a própria banheira/bidê) com água morna — na temperatura de um banho confortável, nem fria nem quente.
+2. Sente-se na água de forma que a região operada fique bem submersa, por 15 a 20 minutos.
+3. Não é necessário colocar sal, antisséptico, ervas ou qualquer produto na água, a não ser que seu médico oriente.
+4. Depois, seque a região com uma toalha limpa e macia, sem esfregar — apenas pressionando levemente.
+
+Quando fazer
+- Geralmente 2 a 3 vezes ao dia, e sempre depois de evacuar.
+- Continue fazendo pelo tempo que a equipe orientar no seu retorno${retorno?' ('+retorno+')':''}.
+
+Cuidados
+- Troque a água a cada banho de assento; não reutilize a mesma água.
+- Se notar piora da dor, vermelhidão importante ou secreção com mau cheiro, avise a equipe.`
+};
+
+function renderOrientacoes(){
+  const tipo=document.getElementById('or-tipo').value;
+  const nome=document.getElementById('or-nome').value;
+  const retorno=document.getElementById('or-retorno').value ? fmtDate(document.getElementById('or-retorno').value) : '';
+  const titulos={'pos-orificial':'Orientações — pós-operatório (cirurgia orificial)','pos-convencional':'Orientações — pós-operatório (cirurgia convencional)','pre-colono':'Orientações — preparo para exame','dieta':'Orientações — dieta e hábito intestinal','banho-assento':'Orientações — banho de assento'};
+  const texto=orientacoesTextos[tipo](nome,retorno);
+  const html='<span class="doc-title">'+titulos[tipo]+'</span>'
+    + '<span class="doc-sub">Serviço de Proctologia — HCPA/UFRGS</span>'
+    + texto;
+  document.getElementById('preview-orientacoes').innerHTML=html;
+}
+renderOrientacoes();
+</script>
+</body>
+</html>

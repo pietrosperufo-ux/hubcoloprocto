@@ -1,0 +1,63 @@
+# HUB Coloprocto
+
+Assistente médico-administrativo do Ambulatório de Coloproctologia (Serviço
+de Proctologia, HCPA/UFRGS). Gera documentos padronizados do dia a dia a
+partir de dados do paciente digitados em um formulário.
+
+## Stack e como rodar
+
+App estático de página única: **HTML/CSS/JS puro, sem build, sem
+dependências, sem framework**. Tudo vive em [src/index.html](src/index.html)
+(~1200 linhas). Basta abrir o arquivo no navegador — inclusive offline.
+Não há `package.json`, servidor, ou processo de build a rodar.
+
+## Estrutura do `index.html`
+
+Um único arquivo com:
+- `#sidebar` — navegação entre módulos (`goPanel(id)` troca qual `.panel` fica `active`)
+- `#main` — cada módulo é uma `<div class="panel" id="panel-XXX">`, com um
+  form de entrada e um `<div class="preview" id="preview-XXX">` ao lado,
+  que mostra o texto final gerado (pronto para copiar/imprimir)
+- Cada módulo tem sua função `renderXXX()` (ex.: `renderExame`,
+  `renderTcle`, `renderReceituario`, `renderAlta`, `renderResumo`,
+  `renderOrientacoes`) chamada via `oninput`/`onchange` nos campos —
+  monta o texto do preview a partir dos valores do form
+- Helpers: `fmtDate`, `fallback(v, placeholder)`, `makeChips`/`chipsSelected`
+  (grupos de opções tipo chip/tag), `copyPreview`, `toast`
+
+Módulos (panels) hoje: pedido de exames, TCLE, receituário, evolução
+pós-alta, resumo clínico/encaminhamento, orientações ao paciente, rotina
+do serviço.
+
+## Fonte de verdade: `docs/`
+
+- `MANUAL_DA_COLOPROCTOLOGIA.pdf` — protocolos clínicos
+- `Ambulato_rio.pdf` — checklist de agendamento
+- `med-3{16,17,18}fe_*_utf8.txt` — TCLEs oficiais (texto extraído)
+- `med-6{17,18,19}fe_*_utf8.txt` — TCLEs, variante Testemunhas de Jeová
+
+**Qualquer mudança de protocolo/texto legal deve ser refletida tanto em
+`docs/` quanto na lógica/textos de `src/index.html`** (ex.: dentro de
+`renderTcle()`). Ao editar textos de TCLE, checar contra o `.txt` oficial
+correspondente para não divergir do documento assinado pelo paciente.
+
+## Pendências conhecidas (campos em aberto no app)
+
+- Esquema medicamentoso do tratamento conservador (hemorroida, fissura,
+  constipação) — hoje é campo livre em `renderReceituario()`
+  (`rx-med1`/`rx-med2`), sem posologia padrão pré-preenchida
+- Produto/posologia padrão de preparo de cólon para colonoscopia —
+  idem, campo livre em `rx-preparo-produto`
+
+Antes de "resolver" essas pendências com um valor fixo, confirmar com o
+preceptor — não são lacunas de bug, são decisões clínicas em aberto.
+
+## Convenções ao editar
+
+- Manter zero dependências externas e zero build — é o requisito central
+  (uso offline em ambulatório)
+- Textos gerados são para uso clínico real: qualquer alteração de
+  redação em TCLE, receituário ou termos de consentimento precisa
+  bater com `docs/` e não pode introduzir imprecisão médica/legal
+- Seguir o padrão existente de um novo `panel-XXX` + `renderXXX()` ao
+  adicionar um módulo novo, em vez de introduzir uma abstração diferente
