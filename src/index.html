@@ -137,6 +137,7 @@ input[type=text],input[type=date],select,textarea{
   color:var(--text);
 }
 textarea{resize:vertical;min-height:60px;line-height:1.4;}
+textarea.textarea-lg{min-height:220px;}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
 .row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;}
 .hint{font-size:11px;color:var(--text-3);margin-top:4px;}
@@ -245,6 +246,22 @@ details.card summary .card-title::after{content:'▾';margin-left:auto;color:var
 .mini-field.hidden-field{display:none;}
 .mini-hint{text-align:center;font-size:11px;color:var(--text-3);margin-top:8px;}
 .btn-block{width:100%;justify-content:center;}
+
+/* ---------- modelo copiável (evolução pós-alta etc.) ---------- */
+.model-box{
+  background:var(--teal-tint);
+  border:1px solid var(--border);
+  border-radius:8px;
+  padding:10px 12px;
+  margin:8px 0 10px;
+}
+.model-box-label{
+  display:flex;justify-content:space-between;align-items:center;
+  font-size:10.5px;font-weight:700;color:var(--teal-dark);text-transform:uppercase;letter-spacing:0.4px;
+  margin-bottom:6px;
+}
+.model-box-label .btn{padding:3px 10px;font-size:11px;border-radius:6px;}
+.model-box-text{font-size:12.5px;line-height:1.5;color:var(--text);white-space:pre-wrap;}
 
 .toast{
   position:fixed;bottom:24px;left:50%;transform:translateX(-50%);
@@ -520,7 +537,11 @@ details.card summary .card-title::after{content:'▾';margin-left:auto;color:var
         </div>
         <label>Resumo da internação (1 parágrafo)</label>
         <div class="hint">A evolução deve mostrar, de forma resumida, a internação do paciente e destacar as principais condutas realizadas nesse período (procedimento, data, tipo de anestesia, intercorrências, estado na alta).</div>
-        <textarea id="al-resumo" placeholder="Ex.: Paciente internou dia XX/XX/2026 para tratamento cirúrgico de adenocarcinoma colorretal. Realizada retossigmoidectomia videolaparoscópica com anastomose primária, sem intercorrências. Procedimento realizado sob anestesia geral em XX/XX/2026, sem intercorrências. Evolução adequada na internação, clinicamente estável, em condições de alta e seguimento ambulatorial." oninput="renderAlta()"></textarea>
+        <div class="model-box">
+          <div class="model-box-label"><span>Modelo</span><button type="button" class="btn" onclick="copyModelText('al-modelo-text')">Copiar</button></div>
+          <div class="model-box-text" id="al-modelo-text">Paciente internou dia XX/XX/2026 para tratamento cirúrgico de adenocarcinoma colorretal. Realizada retossigmoidectomia videolaparoscópica com anastomose primária, sem intercorrências. Procedimento realizado sob anestesia geral em XX/XX/2026, sem intercorrências. Evolução adequada na internação, clinicamente estável, em condições de alta e seguimento ambulatorial.</div>
+        </div>
+        <textarea id="al-resumo" class="textarea-lg" placeholder="Escreva aqui o resumo da internação deste paciente..." oninput="renderAlta()"></textarea>
 
         <div class="check-row"><input type="checkbox" id="al-ostomia" onchange="renderAlta()"><span>Paciente com ostomia (incluir cuidados de estomia)</span></div>
 
@@ -587,11 +608,14 @@ details.card summary .card-title::after{content:'▾';margin-left:auto;color:var
         <div class="card-title">Atual</div>
         <label>Motivo do acompanhamento</label>
         <textarea id="rs-motivo" oninput="renderResumo()"></textarea>
-        <label>Colonoscopia (local, data, achados, AP se houver)</label>
+        <label>Colonoscopia (local, achados, AP se houver)</label>
+        <input type="date" id="rs-colono-data" oninput="renderResumo()">
         <textarea id="rs-colono" oninput="renderResumo()"></textarea>
-        <label>RSCF (local, data, achados)</label>
+        <label>RSCF (local, achados)</label>
+        <input type="date" id="rs-rscf-data" oninput="renderResumo()">
         <textarea id="rs-rscf" oninput="renderResumo()"></textarea>
         <label>TC / RNM de estadiamento</label>
+        <input type="date" id="rs-tc-data" oninput="renderResumo()">
         <textarea id="rs-tc" oninput="renderResumo()"></textarea>
         <div class="row2">
           <div><label>CEA (mês/ano)</label><input type="text" id="rs-cea" oninput="renderResumo()"></div>
@@ -607,13 +631,19 @@ details.card summary .card-title::after{content:'▾';margin-left:auto;color:var
         <div class="card-title">Subjetivo e objetivo</div>
         <label>Subjetivo (acompanhante, queixas, hábito intestinal, sangramento, etc.)</label>
         <textarea id="rs-subjetivo" oninput="renderResumo()"></textarea>
-        <label>Estado geral / abdome</label>
+        <label>Exame físico — etapas realizadas</label>
+        <div class="hint">Desmarque uma etapa se ela não foi realizada nesta consulta; ela não entra na evolução gerada.</div>
+
+        <div class="check-row"><input type="checkbox" id="rs-eg-on" checked onchange="toggleResumoExam('eg')"><span>Estado geral / abdome</span></div>
         <textarea id="rs-eg" oninput="renderResumo()"></textarea>
-        <label>Inspeção anal (IA)</label>
+
+        <div class="check-row"><input type="checkbox" id="rs-ia-on" checked onchange="toggleResumoExam('ia')"><span>Inspeção anal (IA)</span></div>
         <textarea id="rs-ia" oninput="renderResumo()"></textarea>
-        <label>Toque retal (TR)</label>
+
+        <div class="check-row"><input type="checkbox" id="rs-tr-on" checked onchange="toggleResumoExam('tr')"><span>Toque retal (TR)</span></div>
         <textarea id="rs-tr" oninput="renderResumo()"></textarea>
-        <label>Anuscopia</label>
+
+        <div class="check-row"><input type="checkbox" id="rs-anusc-on" checked onchange="toggleResumoExam('anusc')"><span>Anuscopia</span></div>
         <textarea id="rs-anusc" oninput="renderResumo()"></textarea>
       </div>
 
@@ -801,6 +831,10 @@ function copyPreview(id){
   const el=document.getElementById('preview-'+id);
   const text=el.innerText;
   navigator.clipboard.writeText(text).then(()=>toast('Texto copiado')).catch(()=>toast('Não foi possível copiar'));
+}
+function copyModelText(id){
+  const el=document.getElementById(id);
+  navigator.clipboard.writeText(el.innerText).then(()=>toast('Modelo copiado')).catch(()=>toast('Não foi possível copiar'));
 }
 function fmtDate(v){
   if(!v) return '____/____/______';
@@ -1196,6 +1230,17 @@ function renderAlta(){
 renderAlta();
 
 /* ================= RESUMO CLINICO ================= */
+function toggleResumoExam(key){
+  const on=document.getElementById('rs-'+key+'-on').checked;
+  document.getElementById('rs-'+key).style.display = on ? 'block':'none';
+  renderResumo();
+}
+function examLine(num, label, dataId, textId){
+  const g=id=>document.getElementById(id).value;
+  const d=g(dataId), tx=g(textId);
+  if(!d && !tx) return '';
+  return num+'. '+label+(d?' ('+fmtDate(d)+')':'')+(tx?': '+tx:'')+'\n';
+}
 function renderResumo(){
   const g=id=>document.getElementById(id).value;
   let corpo = '# Coloproctologia #\n';
@@ -1207,9 +1252,9 @@ function renderResumo(){
   corpo += '# História familiar de CCR: '+fallback(g('rs-hf'),'—')+'\n\n';
 
   corpo += 'ATUAL:\n'+fallback(g('rs-motivo'),'[motivo do acompanhamento]')+'\n';
-  if(g('rs-colono')) corpo += '1. Colonoscopia: '+g('rs-colono')+'\n';
-  if(g('rs-rscf')) corpo += '2. RSCF: '+g('rs-rscf')+'\n';
-  if(g('rs-tc')) corpo += '3. TC/RNM de estadiamento: '+g('rs-tc')+'\n';
+  corpo += examLine(1,'Colonoscopia','rs-colono-data','rs-colono');
+  corpo += examLine(2,'RSCF','rs-rscf-data','rs-rscf');
+  corpo += examLine(3,'TC/RNM de estadiamento','rs-tc-data','rs-tc');
   if(g('rs-cea')) corpo += '4. CEA: '+g('rs-cea')+'\n';
   if(g('rs-peso')) corpo += '5. Perda ponderal: '+g('rs-peso')+'\n';
   if(g('rs-tratamentos')) corpo += '\nTratamentos realizados: '+g('rs-tratamentos')+'\n';
@@ -1217,10 +1262,14 @@ function renderResumo(){
 
   corpo += '\nSubjetivo:\n'+fallback(g('rs-subjetivo'),'—')+'\n';
   corpo += '\nObjetivo:\n';
-  corpo += 'Estado geral / abdome: '+fallback(g('rs-eg'),'—')+'\n';
-  corpo += 'Inspeção anal (IA): '+fallback(g('rs-ia'),'—')+'\n';
-  corpo += 'Toque retal (TR): '+fallback(g('rs-tr'),'—')+'\n';
-  corpo += 'Anuscopia: '+fallback(g('rs-anusc'),'—')+'\n';
+  const exame=[
+    ['eg','Estado geral / abdome'],
+    ['ia','Inspeção anal (IA)'],
+    ['tr','Toque retal (TR)'],
+    ['anusc','Anuscopia']
+  ].filter(([key])=>document.getElementById('rs-'+key+'-on').checked)
+   .map(([key,label])=>label+': '+fallback(g('rs-'+key),'—'));
+  corpo += (exame.length ? exame.join('\n') : 'Exame físico não realizado nesta consulta.')+'\n';
 
   corpo += '\nImpressão:\n'+fallback(g('rs-hd'),'[hipótese diagnóstica]')+'\n';
   corpo += '\nConduta:\n'+fallback(g('rs-conduta'),'[retorno / exames solicitados / receitas]')+'\n\n';

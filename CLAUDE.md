@@ -47,6 +47,15 @@ ortografia antiga ("conseqüência", "diarréia") e a grafia "Hospital de
 Clinicas" sem acento — não "corrigir" isso sem antes checar se o
 documento oficial mudou.
 
+No "Encaminhamento / resumo clínico", Colonoscopia/RSCF/TC-RNM têm
+campo de data próprio (`rs-colono-data` etc., combinado no texto via
+`examLine()`) e as 4 etapas do exame físico (estado geral, IA, TR,
+anuscopia) têm checkbox "realizado" (`rs-eg-on` etc. + `toggleResumoExam()`)
+— desmarcar oculta o campo e remove a etapa do texto gerado. Padrão de
+"modelo copiável" (texto de exemplo fora do campo, com botão Copiar via
+`copyModelText()`) foi usado em "Evolução pós-alta" e pode ser reaproveitado
+em outros módulos com `.model-box`/`.model-box-text`.
+
 No painel TCLE, médico/procedimento/diagnóstico são `<select>` com
 listas curadas em `procedimentosPorTipo`/`diagnosticosPorTipo` + opção
 "Outro..." que revela um input de texto livre (`getTcMedico()`,
