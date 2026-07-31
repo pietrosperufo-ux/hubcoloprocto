@@ -211,6 +211,41 @@ textarea{resize:vertical;min-height:60px;line-height:1.4;}
 .kb-section p, .kb-section li{font-size:13px;color:var(--text-2);line-height:1.55;}
 .kb-section ul{margin:4px 0;padding-left:18px;}
 
+/* ---------- TCLE: conferência + miniatura + gerar termo ---------- */
+details.card summary{list-style:none;cursor:pointer;}
+details.card summary::-webkit-details-marker{display:none;}
+details.card summary .card-title{margin-bottom:0;}
+details.card[open] summary .card-title{margin-bottom:14px;}
+details.card summary .card-title::after{content:'▾';margin-left:auto;color:var(--text-3);font-size:11px;}
+
+.side-widget{
+  background:var(--white);
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:16px 18px;
+  margin-bottom:14px;
+}
+.side-widget-head{
+  display:flex;justify-content:space-between;align-items:center;
+  font-size:11px;font-weight:700;color:var(--text-3);text-transform:uppercase;letter-spacing:0.5px;
+  margin-bottom:10px;
+}
+.side-widget-head .count{color:var(--teal-dark);font-size:12px;}
+.check-list{display:flex;flex-direction:column;gap:7px;}
+.check-list-row{display:flex;justify-content:space-between;gap:10px;font-size:12px;}
+.check-list-row .k{color:var(--text-3);text-transform:uppercase;font-size:10.5px;letter-spacing:0.3px;flex:none;}
+.check-list-row .v{color:var(--text);text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:140px;}
+.check-list-row.empty .v{color:var(--text-3);}
+
+.tcle-mini-doc{background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:14px 16px;}
+.mini-line{height:6px;border-radius:3px;background:var(--border-strong);margin-bottom:7px;opacity:.6;}
+.mini-line-title{height:8px;width:55%;background:var(--text-3);margin:0 auto 12px;opacity:.8;}
+.mini-field{cursor:pointer;background:var(--clay-tint);border:1px solid #E3C3B4;opacity:1;}
+.mini-field.filled{background:var(--teal-tint);border-color:var(--teal);}
+.mini-field.hidden-field{display:none;}
+.mini-hint{text-align:center;font-size:11px;color:var(--text-3);margin-top:8px;}
+.btn-block{width:100%;justify-content:center;}
+
 .toast{
   position:fixed;bottom:24px;left:50%;transform:translateX(-50%);
   background:var(--teal-dark);color:#fff;padding:10px 18px;border-radius:8px;
@@ -232,7 +267,12 @@ textarea{resize:vertical;min-height:60px;line-height:1.4;}
 <div id="sidebar">
   <div class="brand">
     <div class="brand-mark">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M6 3C6 3 5 6 8 8C11 10 8 13 11 15C14 17 11 20 14 21" stroke="white" stroke-width="2.1" stroke-linecap="round"/><circle cx="6" cy="3" r="1.6" fill="white"/><circle cx="14" cy="21" r="1.6" fill="white"/></svg>
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M6 10V7a3 3 0 0 1 3-3 3 3 0 0 1 3 3 3 3 0 0 1 3-3 3 3 0 0 1 3 3v3"/>
+        <path d="M6 10v5a3 3 0 0 0 3 3 2 2 0 0 1 2 2v1.5"/>
+        <path d="M18 10v4a3 3 0 0 1-3 3 2.5 2.5 0 0 0-2.5 2.5"/>
+        <path d="M9 12.5c1-1 1.6-1 2 0s1.6 1 2.5 0" stroke-width="1.3"/>
+      </svg>
     </div>
     <div>
       <div class="brand-title">HUB Coloprocto</div>
@@ -289,12 +329,13 @@ textarea{resize:vertical;min-height:60px;line-height:1.4;}
   <div class="page-header">
     <div class="page-eyebrow">Documento</div>
     <div class="page-title">Termo de consentimento livre e esclarecido</div>
-    <div class="page-sub">Texto oficial do Serviço de Proctologia (HCPA), preenchido a partir dos modelos MED-316FE / 317FE / 318FE.</div>
+    <div class="page-sub">Texto oficial do Serviço de Proctologia (HCPA), preenchido a partir dos modelos MED-316FE / 317FE / 318FE. Só os campos abaixo são editáveis — o restante do texto é verbatim do documento oficial.</div>
   </div>
   <div class="grid-2">
     <div>
       <div class="card">
-        <div class="card-title">Tipo de termo</div>
+        <div class="card-title">Preenchimento</div>
+        <label>Termo</label>
         <select id="tc-tipo" onchange="renderTcle()">
           <option value="orificial">Cirurgia orificial (MED-316FE)</option>
           <option value="convencional">Cirurgia convencional (MED-317FE)</option>
@@ -307,34 +348,49 @@ textarea{resize:vertical;min-height:60px;line-height:1.4;}
         </div>
 
         <div class="row2">
-          <div><label>Nome do paciente</label><input type="text" id="tc-paciente" oninput="renderTcle()"></div>
-          <div><label>Nº de registro</label><input type="text" id="tc-registro" oninput="renderTcle()"></div>
+          <div><label>Nome do paciente</label><input type="text" id="tc-paciente" placeholder="Nome completo" oninput="renderTcle()"></div>
+          <div><label>Registro</label><input type="text" id="tc-registro" placeholder="Prontuário" oninput="renderTcle()"></div>
         </div>
-        <div class="row2">
-          <div><label>Médico responsável (Dr(a).)</label><input type="text" id="tc-medico" oninput="renderTcle()"></div>
-          <div><label>CRM</label><input type="text" id="tc-crm" oninput="renderTcle()"></div>
-        </div>
-        <label>Procedimento proposto</label>
-        <input type="text" id="tc-procedimento" placeholder="Ex.: hemorroidectomia" oninput="renderTcle()">
+
+        <label>Médico responsável</label>
+        <select id="tc-medico-sel" onchange="onTcMedicoChange()">
+          <option value="">Selecione...</option>
+          <option>Prof. Paulo Contu</option>
+          <option>Prof. Daniel Damin</option>
+          <option>Dr. Anderson Lazzaron</option>
+          <option>Dr. Claudio Tarta</option>
+          <option>Dr. Lucas Aita</option>
+          <option value="outro">Outro...</option>
+        </select>
+        <input type="text" id="tc-medico-outro" placeholder="Nome do médico" style="display:none;margin-top:6px;" oninput="renderTcle()">
 
         <div id="tc-indicacao-wrap">
-          <label>Indicação / diagnóstico (tratamento para...)</label>
-          <input type="text" id="tc-indicacao" placeholder="Ex.: doença hemorroidária grau III" oninput="renderTcle()">
+          <label>Diagnóstico</label>
+          <select id="tc-indicacao-sel" onchange="onTcIndicacaoChange()"></select>
+          <input type="text" id="tc-indicacao-outro" placeholder="Diagnóstico" style="display:none;margin-top:6px;" oninput="renderTcle()">
         </div>
 
-        <div id="tc-alternativas-wrap" style="display:none;">
-          <label>Alternativas terapêuticas já informadas</label>
-          <input type="text" id="tc-alternativas" placeholder="Ex.: tratamento clínico conservador" oninput="renderTcle()">
-        </div>
+        <label>Procedimento</label>
+        <select id="tc-procedimento-sel" onchange="onTcProcedimentoChange()"></select>
+        <input type="text" id="tc-procedimento-outro" placeholder="Procedimento proposto" style="display:none;margin-top:6px;" oninput="renderTcle()">
 
-        <label>Outros riscos específicos (opcional)</label>
-        <textarea id="tc-riscos" placeholder="Riscos adicionais a especificar, se pertinente" oninput="renderTcle()"></textarea>
+        <label>Data</label>
+        <input type="date" id="tc-data" oninput="renderTcle()">
 
-        <div class="row3">
-          <div><label>Data</label><input type="date" id="tc-data" oninput="renderTcle()"></div>
-          <div><label>Hora</label><input type="text" id="tc-hora" placeholder="hh:mm" oninput="renderTcle()"></div>
-          <div><label>Grau de parentesco (se responsável)</label><input type="text" id="tc-parentesco" oninput="renderTcle()"></div>
-        </div>
+        <details class="card" id="tc-opcionais" style="margin-top:16px;">
+          <summary class="card-title">Campos opcionais</summary>
+          <div><label>CRM</label><input type="text" id="tc-crm" oninput="renderTcle()"></div>
+          <div id="tc-alternativas-wrap" style="display:none;">
+            <label>Alternativas terapêuticas já informadas</label>
+            <input type="text" id="tc-alternativas" placeholder="Ex.: tratamento clínico conservador" oninput="renderTcle()">
+          </div>
+          <label>Outros riscos específicos</label>
+          <textarea id="tc-riscos" placeholder="Riscos adicionais a especificar, se pertinente" oninput="renderTcle()"></textarea>
+          <div class="row2">
+            <div><label>Hora</label><input type="text" id="tc-hora" placeholder="hh:mm" oninput="renderTcle()"></div>
+            <div><label>Grau de parentesco (se responsável)</label><input type="text" id="tc-parentesco" oninput="renderTcle()"></div>
+          </div>
+        </details>
 
         <div class="btn-row">
           <button class="btn btn-primary" onclick="copyPreview('tcle')">Copiar texto</button>
@@ -343,7 +399,38 @@ textarea{resize:vertical;min-height:60px;line-height:1.4;}
       </div>
     </div>
     <div class="preview-wrap">
-      <div class="preview-label"><span>Pré-visualização</span><span id="tc-doc-label">TCLE</span></div>
+      <div class="side-widget">
+        <div class="side-widget-head"><span>Conferência</span><span class="count" id="tc-conf-count">0/6</span></div>
+        <div class="check-list" id="tc-checklist"></div>
+      </div>
+
+      <div class="side-widget">
+        <div class="tcle-mini-doc" id="tc-mini">
+          <div class="mini-line mini-line-title"></div>
+          <div class="mini-line" style="width:92%"></div>
+          <div class="mini-line" style="width:76%"></div>
+          <div class="mini-line mini-field" data-field="medico" style="width:70%"></div>
+          <div class="mini-line" style="width:88%"></div>
+          <div class="mini-line mini-field" data-field="procedimento" style="width:64%"></div>
+          <div class="mini-line" style="width:94%"></div>
+          <div class="mini-line mini-field" data-field="diagnostico" style="width:58%"></div>
+          <div class="mini-line" style="width:80%"></div>
+          <div class="mini-line" style="width:70%"></div>
+          <div class="mini-line mini-field" data-field="data" style="width:52%"></div>
+          <div class="mini-line mini-field" data-field="paciente" style="width:66%"></div>
+          <div class="mini-line mini-field" data-field="registro" style="width:48%"></div>
+          <div class="mini-line" style="width:90%"></div>
+        </div>
+        <div class="mini-hint">Clique numa faixa para ir ao campo</div>
+      </div>
+
+      <button class="btn btn-primary btn-block" onclick="exportTcleWord()">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg>
+        Gerar termo
+      </button>
+      <div class="mini-hint">Abre no Word — imprima com Ctrl+P</div>
+
+      <div class="preview-label" style="margin-top:20px;"><span>Pré-visualização completa</span><span id="tc-doc-label">TCLE</span></div>
       <div class="preview" id="preview-tcle"></div>
     </div>
   </div>
@@ -832,9 +919,60 @@ const tcleBase={
 };
 const jeovaClause = 'Confirmo que, devido a minha convicção religiosa como Testemunha de Jeová, manifestei à equipe médica que recuso a utilização de sangue ou hemoderivados nos tratamentos médicos usuais. Neste sentido a equipe médica informou que irá tomar todas as medidas assistenciais necessárias para poder atender a esta minha restrição religiosa. Fui devidamente informado(a), no entanto, que durante a realização do procedimento, existe a possibilidade de intercorrências emergenciais que ofereçam risco à minha vida. Nestas situações excepcionais, estou ciente que a equipe médica, por dever ético e legal, utilizará de todos os meios disponíveis para manter a vida do paciente, inclusive com a transfusão de sangue ou de qualquer hemoderivado. Estas decisões serão tomadas diretamente pela equipe médica, com base em critérios técnicos e respaldadas pela necessidade de preservar a vida do paciente. Tais condutas seguirão os protocolos assistenciais estabelecidos para contextos emergenciais, caracterizados por sua excepcionalidade e gravidade.';
 
+/* Listas curadas para os selects de procedimento/diagnóstico — sempre
+   com opção "Outro..." para casos fora da lista (texto livre). */
+const procedimentosPorTipo={
+  orificial:['Hemorroidectomia','Fistulotomia / fistulectomia','Esfincterotomia lateral interna','Excisão de fissura anal','Drenagem de abscesso perianal','Exérese de plicoma/marisca'],
+  convencional:['Retossigmoidectomia','Colectomia total','Amputação abdominoperineal do reto (Miles)','Ressecção anterior do reto','Confecção de colostomia/ileostomia','Fechamento de estomia'],
+  endoscopico:['Colonoscopia','Colonoscopia com polipectomia','Retossigmoidoscopia flexível']
+};
+const diagnosticosPorTipo={
+  orificial:['Doença hemorroidária','Fissura anal','Fístula anorretal','Abscesso perianal','Plicoma/marisca sintomática'],
+  convencional:['Adenocarcinoma colorretal','Doença diverticular complicada','Doença inflamatória intestinal','Prolapso retal','Pólipo não ressecável por via endoscópica']
+};
+
+function fillSelectWithOutro(selectId, options){
+  const sel=document.getElementById(selectId);
+  sel.innerHTML='<option value="">Selecione...</option>'
+    + options.map(o=>'<option>'+o+'</option>').join('')
+    + '<option value="outro">Outro...</option>';
+}
+function populateTcSelects(tipo){
+  fillSelectWithOutro('tc-procedimento-sel', procedimentosPorTipo[tipo]||[]);
+  if(tipo!=='endoscopico') fillSelectWithOutro('tc-indicacao-sel', diagnosticosPorTipo[tipo]||[]);
+  document.getElementById('tc-procedimento-outro').style.display='none';
+  document.getElementById('tc-indicacao-outro').style.display='none';
+}
+function onTcMedicoChange(){
+  document.getElementById('tc-medico-outro').style.display = document.getElementById('tc-medico-sel').value==='outro' ? 'block':'none';
+  renderTcle();
+}
+function onTcProcedimentoChange(){
+  document.getElementById('tc-procedimento-outro').style.display = document.getElementById('tc-procedimento-sel').value==='outro' ? 'block':'none';
+  renderTcle();
+}
+function onTcIndicacaoChange(){
+  document.getElementById('tc-indicacao-outro').style.display = document.getElementById('tc-indicacao-sel').value==='outro' ? 'block':'none';
+  renderTcle();
+}
+function getTcMedico(){
+  const sel=document.getElementById('tc-medico-sel').value;
+  return sel==='outro' ? document.getElementById('tc-medico-outro').value : sel;
+}
+function getTcProcedimento(){
+  const sel=document.getElementById('tc-procedimento-sel').value;
+  return sel==='outro' ? document.getElementById('tc-procedimento-outro').value : sel;
+}
+function getTcIndicacao(){
+  const sel=document.getElementById('tc-indicacao-sel').value;
+  return sel==='outro' ? document.getElementById('tc-indicacao-outro').value : sel;
+}
+
 document.getElementById('tc-tipo').addEventListener('change', ()=>{
-  document.getElementById('tc-alternativas-wrap').style.display = document.getElementById('tc-tipo').value==='convencional' ? 'block':'none';
-  document.getElementById('tc-indicacao-wrap').style.display = document.getElementById('tc-tipo').value==='endoscopico' ? 'none':'block';
+  const tipo=document.getElementById('tc-tipo').value;
+  document.getElementById('tc-alternativas-wrap').style.display = tipo==='convencional' ? 'block':'none';
+  document.getElementById('tc-indicacao-wrap').style.display = tipo==='endoscopico' ? 'none':'block';
+  populateTcSelects(tipo);
   renderTcle();
 });
 
@@ -844,10 +982,10 @@ function renderTcle(){
   const jeova=document.getElementById('tc-jeova').checked;
   const paciente=document.getElementById('tc-paciente').value;
   const registro=document.getElementById('tc-registro').value;
-  const medico=document.getElementById('tc-medico').value;
+  const medico=getTcMedico();
   const crm=document.getElementById('tc-crm').value;
-  const proc=document.getElementById('tc-procedimento').value;
-  const ind=document.getElementById('tc-indicacao').value;
+  const proc=getTcProcedimento();
+  const ind=t.hasIndicacao ? getTcIndicacao() : '';
   const alt=document.getElementById('tc-alternativas').value;
   const outrosRiscos=document.getElementById('tc-riscos').value;
   const data=document.getElementById('tc-data').value;
@@ -899,7 +1037,75 @@ function renderTcle(){
     + '\nNº do Registro: '+fallback(registro,'__________')
     + '\n\n'+(jeova?t.codigoJeova:t.codigo)+' - gráfica hcpa - jun25';
   document.getElementById('preview-tcle').innerHTML=html;
+
+  renderTcleSide(t, {medico, proc, ind, paciente, registro, data});
 }
+
+/* ---------- widget lateral: conferência + miniatura ---------- */
+const tcMiniFieldTarget={
+  medico:()=> document.getElementById('tc-medico-sel').value==='outro' ? document.getElementById('tc-medico-outro') : document.getElementById('tc-medico-sel'),
+  procedimento:()=> document.getElementById('tc-procedimento-sel').value==='outro' ? document.getElementById('tc-procedimento-outro') : document.getElementById('tc-procedimento-sel'),
+  diagnostico:()=> document.getElementById('tc-indicacao-sel').value==='outro' ? document.getElementById('tc-indicacao-outro') : document.getElementById('tc-indicacao-sel'),
+  data:()=> document.getElementById('tc-data'),
+  paciente:()=> document.getElementById('tc-paciente'),
+  registro:()=> document.getElementById('tc-registro')
+};
+document.querySelectorAll('#tc-mini .mini-field').forEach(el=>{
+  el.onclick=()=>{
+    const target=tcMiniFieldTarget[el.dataset.field]();
+    if(target){ target.scrollIntoView({behavior:'smooth',block:'center'}); target.focus(); }
+  };
+});
+
+function renderTcleSide(t, v){
+  const core=[
+    {key:'medico', label:'Médico', value:v.medico},
+    {key:'procedimento', label:'Procedimento', value:v.proc}
+  ];
+  if(t.hasIndicacao) core.push({key:'diagnostico', label:'Diagnóstico', value:v.ind});
+  core.push({key:'paciente', label:'Paciente', value:v.paciente});
+  core.push({key:'registro', label:'Registro', value:v.registro});
+  core.push({key:'data', label:'Data', value:v.data});
+
+  const filled=core.filter(f=>f.value && f.value.trim()).length;
+  document.getElementById('tc-conf-count').textContent = filled+'/'+core.length;
+
+  document.getElementById('tc-checklist').innerHTML = core.map(f=>{
+    const has = f.value && f.value.trim();
+    const shown = f.key==='data' ? (has?fmtDate(f.value):'') : f.value;
+    return '<div class="check-list-row'+(has?'':' empty')+'"><span class="k">'+f.label+'</span><span class="v">'+(has?shown:'—')+'</span></div>';
+  }).join('');
+
+  const coreKeys = core.map(f=>f.key);
+  document.querySelectorAll('#tc-mini .mini-field').forEach(el=>{
+    const key=el.dataset.field;
+    const field=core.find(f=>f.key===key);
+    el.classList.toggle('hidden-field', !coreKeys.includes(key));
+    el.classList.toggle('filled', !!(field && field.value && field.value.trim()));
+  });
+}
+
+function exportTcleWord(){
+  const previewEl=document.getElementById('preview-tcle');
+  const tipo=document.getElementById('tc-tipo').value;
+  const nome=document.getElementById('tc-paciente').value.trim();
+  const safeName=(nome||'paciente').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-zA-Z0-9 ]/g,'').trim().replace(/\s+/g,'_') || 'paciente';
+  const filename='TCLE_'+tipo+'_'+safeName+'.doc';
+  const bodyHtml=previewEl.innerHTML.replace(/\n/g,'<br>');
+  const html='<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40">'
+    +'<head><meta charset="utf-8"><title>TCLE</title>'
+    +'<style>body{font-family:Calibri,Arial,sans-serif;font-size:11.5pt;line-height:1.5;} .doc-title{font-weight:bold;font-size:14pt;display:block;text-align:center;} .doc-sub{display:block;text-align:center;font-size:10pt;color:#444;margin-bottom:14pt;}</style>'
+    +'</head><body>'+bodyHtml+'</body></html>';
+  const blob=new Blob(['﻿', html], {type:'application/msword'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');
+  a.href=url; a.download=filename;
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  setTimeout(()=>URL.revokeObjectURL(url), 1000);
+  toast('Termo gerado (.doc)');
+}
+
+populateTcSelects(document.getElementById('tc-tipo').value);
 renderTcle();
 
 /* ================= RECEITUARIO ================= */

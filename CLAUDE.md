@@ -47,6 +47,19 @@ ortografia antiga ("conseqüência", "diarréia") e a grafia "Hospital de
 Clinicas" sem acento — não "corrigir" isso sem antes checar se o
 documento oficial mudou.
 
+No painel TCLE, médico/procedimento/diagnóstico são `<select>` com
+listas curadas em `procedimentosPorTipo`/`diagnosticosPorTipo` + opção
+"Outro..." que revela um input de texto livre (`getTcMedico()`,
+`getTcProcedimento()`, `getTcIndicacao()` resolvem o valor final). Só o
+texto do documento em si (o que vai para `preview-tcle`) precisa bater
+com os PDFs — as listas dos dropdowns são só conveniência de
+preenchimento e podem ser editadas livremente. O painel também tem um
+widget lateral de conferência (`renderTcleSide()`, conta campos
+preenchidos), uma miniatura clicável do documento (`#tc-mini`,
+`data-field` mapeado em `tcMiniFieldTarget`) e exportação para Word
+(`exportTcleWord()`, gera um `.doc` via Blob/HTML — sem dependência
+externa).
+
 ## Pendências conhecidas (campos em aberto no app)
 
 - Esquema medicamentoso do tratamento conservador (hemorroida, fissura,
