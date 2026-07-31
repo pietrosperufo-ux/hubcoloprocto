@@ -241,11 +241,7 @@ textarea{resize:vertical;min-height:60px;line-height:1.4;}
   </div>
 
   <div class="nav-group-label">Documentos</div>
-  <div class="nav-item active" data-panel="exames">
-    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 2h6v4H9z"/><path d="M9 6l-4 14a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1L15 6"/><path d="M9 12h6"/></svg>
-    <div class="nav-text"><span class="nav-label">Pedido de exames</span><span class="nav-desc">Colono, RSCF, pré-op, TC/RNM</span></div>
-  </div>
-  <div class="nav-item" data-panel="tcle">
+  <div class="nav-item active" data-panel="tcle">
     <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 15l2 2 4-4"/></svg>
     <div class="nav-text"><span class="nav-label">Termos de consentimento</span><span class="nav-desc">TCLE orificial, convencional, endoscópico</span></div>
   </div>
@@ -269,7 +265,7 @@ textarea{resize:vertical;min-height:60px;line-height:1.4;}
   <div class="nav-group-label">Referência</div>
   <div class="nav-item" data-panel="rotina">
     <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg>
-    <div class="nav-text"><span class="nav-label">Rotina do serviço</span><span class="nav-desc">Agenda, checklist, contatos, equipe</span></div>
+    <div class="nav-text"><span class="nav-label">Rotina do serviço</span><span class="nav-desc">Manual do doutorando, agenda, checklist, contatos</span></div>
   </div>
 
   <div class="side-cards">
@@ -288,74 +284,8 @@ textarea{resize:vertical;min-height:60px;line-height:1.4;}
 
 <div id="main">
 
-<!-- ================= PEDIDO DE EXAMES ================= -->
-<div class="panel active" id="panel-exames">
-  <div class="page-header">
-    <div class="page-eyebrow">Documento</div>
-    <div class="page-title">Pedido de exames</div>
-    <div class="page-sub">Colonoscopia, retossigmoidoscopia flexível, laboratoriais pré-operatórios e exames de imagem — com justificativa clínica e lembretes do checklist do ambulatório.</div>
-  </div>
-  <div class="grid-2">
-    <div>
-      <div class="card">
-        <div class="card-title">Tipo de exame</div>
-        <select id="ex-tipo" onchange="renderExame()">
-          <option value="colono">Colonoscopia</option>
-          <option value="rscf">Retossigmoidoscopia flexível (RSCF)</option>
-          <option value="lab">Exames laboratoriais pré-operatórios</option>
-          <option value="imagem">Tomografia / Ressonância (estadiamento)</option>
-        </select>
-
-        <div class="row2">
-          <div><label>Nome do paciente</label><input type="text" id="ex-nome" oninput="renderExame()"></div>
-          <div><label>Registro (prontuário)</label><input type="text" id="ex-registro" oninput="renderExame()"></div>
-        </div>
-        <div class="row2">
-          <div><label>Idade</label><input type="text" id="ex-idade" oninput="renderExame()"></div>
-          <div><label>Médico solicitante</label><input type="text" id="ex-medico" oninput="renderExame()"></div>
-        </div>
-
-        <label>Indicação clínica</label>
-        <div class="chip-group" id="ex-indicacoes"></div>
-
-        <div id="ex-extra-rscf" style="display:none;">
-          <label>Sedação</label>
-          <div class="chip-group" id="ex-sedacao"></div>
-          <div class="hint">Regra do serviço: com sedação apenas segunda e terça-feira; não agendar 2 RSCF com sedação no mesmo dia.</div>
-        </div>
-
-        <div id="ex-extra-colono" style="display:none;">
-          <label>Perfil do paciente (regra de segunda-feira sem anestesista)</label>
-          <select id="ex-perfil-colono" onchange="renderExame()">
-            <option value="">Selecione...</option>
-            <option value="facil">Paciente saudável, colono fácil, sem polipectomia/mucosectomia prevista</option>
-            <option value="complexo">Necessita anestesista (comorbidades, previsão de polipectomia/mucosectomia)</option>
-          </select>
-        </div>
-
-        <div id="ex-extra-cirurgia" style="display:none;">
-          <label>Cirurgia proposta (para pré-operatório)</label>
-          <input type="text" id="ex-cirurgia-proposta" placeholder="Ex.: hemorroidectomia, retossigmoidectomia..." oninput="renderExame()">
-        </div>
-
-        <label>Observações adicionais</label>
-        <textarea id="ex-obs" placeholder="Uso de anticoagulante/antiagregante, comorbidades relevantes, etc." oninput="renderExame()"></textarea>
-
-        <div class="btn-row">
-          <button class="btn btn-primary" onclick="copyPreview('exame')"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Copiar texto</button>
-          <button class="btn" onclick="window.print()">Imprimir</button>
-        </div>
-      </div>
-    </div>
-    <div class="preview-wrap">
-      <div class="preview-label"><span>Pré-visualização</span><span>Solicitação de exame</span></div>
-      <div class="preview" id="preview-exame"></div>
-    </div>
-  </div>
-</div>
-
 <!-- ================= TCLE ================= -->
-<div class="panel" id="panel-tcle">
+<div class="panel active" id="panel-tcle">
   <div class="page-header">
     <div class="page-eyebrow">Documento</div>
     <div class="page-title">Termo de consentimento livre e esclarecido</div>
@@ -502,7 +432,8 @@ textarea{resize:vertical;min-height:60px;line-height:1.4;}
           <div><label>Registro</label><input type="text" id="al-registro" oninput="renderAlta()"></div>
         </div>
         <label>Resumo da internação (1 parágrafo)</label>
-        <textarea id="al-resumo" placeholder="Ex.: paciente internado para retossigmoidectomia em .../.../..., com anastomose grampeada e ileostomia de proteção, sem intercorrências no pós-operatório..." oninput="renderAlta()"></textarea>
+        <div class="hint">A evolução deve mostrar, de forma resumida, a internação do paciente e destacar as principais condutas realizadas nesse período (procedimento, data, tipo de anestesia, intercorrências, estado na alta).</div>
+        <textarea id="al-resumo" placeholder="Ex.: Paciente internou dia XX/XX/2026 para tratamento cirúrgico de adenocarcinoma colorretal. Realizada retossigmoidectomia videolaparoscópica com anastomose primária, sem intercorrências. Procedimento realizado sob anestesia geral em XX/XX/2026, sem intercorrências. Evolução adequada na internação, clinicamente estável, em condições de alta e seguimento ambulatorial." oninput="renderAlta()"></textarea>
 
         <div class="check-row"><input type="checkbox" id="al-ostomia" onchange="renderAlta()"><span>Paciente com ostomia (incluir cuidados de estomia)</span></div>
 
@@ -661,8 +592,34 @@ textarea{resize:vertical;min-height:60px;line-height:1.4;}
 <div class="panel" id="panel-rotina">
   <div class="page-header">
     <div class="page-eyebrow">Base de conhecimento</div>
-    <div class="page-title">Rotina do serviço</div>
-    <div class="page-sub">Agenda semanal, checklist de agendamento e contatos — direto do manual do serviço.</div>
+    <div class="page-title">Manual do doutorando — rotina do serviço</div>
+    <div class="page-sub">Guia de integração para o mês de estágio, agenda semanal, checklists de agendamento e contatos — direto do manual do serviço.</div>
+  </div>
+
+  <div class="card kb-section">
+    <h3>Bem-vindo(a) ao estágio</h3>
+    <p>Este manual orienta o(a) doutorando(a) durante o mês de rotação no Serviço de Proctologia (HCPA/UFRGS). Além dele, consulte o <b>MANUAL_DA_COLOPROCTOLOGIA.pdf</b> (pasta <code>docs/</code> deste projeto) para os protocolos clínicos completos do serviço.</p>
+  </div>
+
+  <div class="card kb-section">
+    <h3>Papel do doutorando durante o estágio</h3>
+    <ul>
+      <li><b>Evoluções e documentação:</b> auxiliar na produção dos documentos do serviço (evoluções, resumos, receituários, pedidos de exame) — este HUB foi feito para isso. Todo documento gerado deve ser revisado pelo residente ou preceptor antes de ser finalizado/assinado.</li>
+      <li><b>Atendimento ambulatorial supervisionado:</b> acompanhar as consultas, participando do exame físico (inspeção anal, toque retal, anuscopia) conforme orientação e autorização da equipe.</li>
+      <li><b>Bloco cirúrgico:</b> acompanhar as cirurgias no bloco e no CCA (bloquinho), auxiliando quando autorizado pelo cirurgião responsável.</li>
+      <li><b>Round e discussões de caso:</b> presença esperada no round de quarta-feira (14h, sala 600) e na discussão de oncologia de terça-feira de manhã.</li>
+    </ul>
+  </div>
+
+  <div class="card kb-section">
+    <h3>Primeiro dia</h3>
+    <div class="alert"><b>Pendência:</b> a logística do primeiro dia (crachá/acesso ao sistema AGHU, jaleco, a quem e onde se apresentar) ainda não foi confirmada com o preceptor — perguntar à equipe antes de começar e atualizar esta seção.</div>
+  </div>
+
+  <div class="card kb-section">
+    <h3>Avaliação do estágio</h3>
+    <p>Ao final do mês, o(a) doutorando(a) é avaliado(a) pelo(s) preceptor(es) por meio de uma ficha de avaliação padrão.</p>
+    <div class="alert"><b>Pendência:</b> os critérios específicos da ficha e o momento em que ela é preenchida ainda não foram confirmados com o preceptor.</div>
   </div>
 
   <div class="card kb-section">
@@ -792,101 +749,85 @@ function chipsSelected(containerId){
   return JSON.parse(document.getElementById(containerId).dataset.selected||'[]');
 }
 
-/* ================= PEDIDO DE EXAMES ================= */
-const indicacoesPorTipo={
-  colono:['Sangramento retal','Rastreamento de CCR','Anemia a esclarecer','Alteração do hábito intestinal','Dor abdominal','Vigilância pós-polipectomia','Vigilância pós-operatória oncológica','Investigação de doença inflamatória intestinal'],
-  rscf:['Sangramento retal baixo','Tenesmo','Avaliação de lesão em reto/canal anal','Reavaliação pós-tratamento','Investigação de constipação/diarreia crônica'],
-  lab:['Avaliação pré-operatória de rotina','Paciente em uso de anticoagulante/antiagregante','Comorbidade a investigar antes da cirurgia'],
-  imagem:['Estadiamento inicial de neoplasia colorretal','Seguimento oncológico pós-tratamento','Investigação de massa/lesão suspeita','Avaliação de resposta à neoadjuvância']
-};
-makeChips('ex-indicacoes', indicacoesPorTipo.colono, true, renderExame);
-makeChips('ex-sedacao', ['Com sedação','Sem sedação'], false, renderExame);
-
-document.getElementById('ex-tipo').addEventListener('change', ()=>{
-  const tipo=document.getElementById('ex-tipo').value;
-  makeChips('ex-indicacoes', indicacoesPorTipo[tipo], true, renderExame);
-  document.getElementById('ex-extra-rscf').style.display = tipo==='rscf' ? 'block':'none';
-  document.getElementById('ex-extra-colono').style.display = tipo==='colono' ? 'block':'none';
-  document.getElementById('ex-extra-cirurgia').style.display = tipo==='lab' ? 'block':'none';
-});
-
-function renderExame(){
-  const tipo=document.getElementById('ex-tipo').value;
-  const nome=document.getElementById('ex-nome').value;
-  const registro=document.getElementById('ex-registro').value;
-  const idade=document.getElementById('ex-idade').value;
-  const medico=document.getElementById('ex-medico').value;
-  const indic=chipsSelected('ex-indicacoes');
-  const obs=document.getElementById('ex-obs').value;
-  let titulo='', corpo='';
-
-  if(tipo==='colono'){
-    titulo='SOLICITAÇÃO DE COLONOSCOPIA';
-    const perfil=document.getElementById('ex-perfil-colono').value;
-    corpo = 'Solicito realização de colonoscopia'+(indic.length?' para investigação/seguimento de: '+indic.join(', ').toLowerCase()+'.':'.')+'\n\n'
-      + 'Justificativa clínica: exame indicado com base no quadro apresentado pelo paciente'+(indic.length?' ('+indic.join(', ').toLowerCase()+')':'')+'.\n\n'
-      + (perfil==='facil' ? 'Observação de agendamento: paciente compatível com colonoscopia de segunda-feira sem anestesista (colono fácil, sem polipectomia/mucosectomia prevista).\n\n' : perfil==='complexo' ? 'Observação de agendamento: caso necessita anestesista — não agendar na segunda-feira sem anestesista.\n\n' : '')
-      + 'Checklist do agendamento: retorno ambulatorial em 3 semanas; preparo intestinal (agendar teleconsulta com enfermagem); termo de consentimento (procedimento endoscópico); papel do agendamento.\n'
-      + '*** Orientar sempre sobre risco de sangramento e perfuração intestinal.';
-  } else if(tipo==='rscf'){
-    titulo='SOLICITAÇÃO DE RETOSSIGMOIDOSCOPIA FLEXÍVEL (RSCF)';
-    const sed=chipsSelected('ex-sedacao')[0]||'a definir';
-    corpo = 'Solicito realização de retossigmoidoscopia flexível'+(indic.length?' para investigação de: '+indic.join(', ').toLowerCase()+'.':'.')+'\n\n'
-      + 'Sedação: '+sed+'.\n\n'
-      + 'Justificativa clínica: exame indicado com base no quadro apresentado pelo paciente'+(indic.length?' ('+indic.join(', ').toLowerCase()+')':'')+'.\n\n'
-      + 'Checklist do agendamento: orientações impressas de dieta e laxante; retorno ambulatorial em 3 semanas; termo de consentimento (procedimento endoscópico); papel do agendamento. Jejum apenas se com sedação. Com sedação: agendar apenas segunda ou terça-feira, e não mais de um RSCF com sedação no mesmo dia.';
-  } else if(tipo==='lab'){
-    titulo='SOLICITAÇÃO DE EXAMES PRÉ-OPERATÓRIOS';
-    const cirurgia=document.getElementById('ex-cirurgia-proposta').value;
-    corpo = 'Solicito avaliação pré-operatória para paciente com proposta de: '+fallback(cirurgia,'[cirurgia proposta]')+'.\n\n'
-      + 'Exames solicitados: hemograma completo, coagulograma, tipagem sanguínea, glicemia, função renal (ureia/creatinina), eletrólitos (Na/K), eletrocardiograma.\n\n'
-      + 'Justificativa clínica: avaliação pré-operatória de rotina'+(indic.length?', com atenção a: '+indic.join(', ').toLowerCase()+'.':'.')
-      + '\n\nAtenção: sempre questionar uso de anticoagulante/antiagregante (AAS, clopidogrel, varfarina, rivaroxabana) e conferir com o preceptor se e quando suspender.';
-  } else if(tipo==='imagem'){
-    titulo='SOLICITAÇÃO DE EXAME DE IMAGEM (TC / RNM)';
-    corpo = 'Solicito tomografia computadorizada / ressonância magnética'+(indic.length?' para: '+indic.join(', ').toLowerCase()+'.':'.')+'\n\n'
-      + 'Justificativa clínica: avaliação de estadiamento/seguimento oncológico conforme quadro clínico do paciente.\n\n'
-      + 'Agendamento: ligar no ramal 8325 para marcar data e horário. Para RNM, pode ser necessário agendar apenas o mês, e o setor de radiologia entrará em contato com o paciente.';
-  }
-
-  if(obs) corpo += '\n\nObservações: '+obs;
-
-  const html = '<span class="doc-title">'+titulo+'</span>'
-    + '<span class="doc-sub">Serviço de Proctologia — HCPA/UFRGS</span>'
-    + 'Paciente: '+fallback(nome,'______________________________')+'   |   Registro: '+fallback(registro,'__________')+'   |   Idade: '+fallback(idade,'____')+'\n'
-    + 'Médico solicitante: '+fallback(medico,'______________________________')+'\n\n'
-    + corpo;
-  document.getElementById('preview-exame').innerHTML=html;
-}
-renderExame();
-
 /* ================= TCLE ================= */
+/* Texto verbatim dos modelos oficiais em docs/ (MED-316FE, 317FE, 318FE
+   e variantes Testemunhas de Jeová 619FE, 617FE, 618FE). Só os campos
+   marcados como editáveis no formulário substituem os trechos em branco
+   do documento original — o restante do texto não deve ser alterado
+   sem conferir contra o .txt oficial correspondente. */
 const tcleBase={
   orificial:{
-    label:'Cirurgia orificial — MED-316FE',
-    intro:(m,proc,ind)=>'Eu, abaixo assinado(a), autorizo o(a) Dr(a). '+m+', equipe médica e assistentes, no Hospital de Clínicas de Porto Alegre, a realizarem o procedimento proposto — '+proc+' — como forma de tratamento para '+ind+'. O(a) médico(a) explicou-me de forma clara a natureza e os objetivos do procedimento e foi dada oportunidade de fazer perguntas, sendo todas elas respondidas completa e satisfatoriamente.\nSei que este procedimento médico não é isento de riscos, já que além daquelas complicações possíveis durante a cirurgia existem outras que podem ocorrer no pós-operatório imediato ou tardio.\nOs possíveis riscos associados a este procedimento foram esclarecidos e são os seguintes:',
-    riscos:['Complicações técnicas durante a cirurgia que impeçam a sua realização.','Suspensão da cirurgia por impossibilidade da realização da anestesia ou por condições técnicas ou clínicas surgidas imediatamente antes do ato cirúrgico.','Dor no local da cirurgia requerendo medicamentos analgésicos.','Possibilidade de edema, hematoma, saída de secreções e/ou infecção no local da cirurgia requerendo tratamento futuro.','Demora ou atraso na cicatrização da ferida operatória (podendo se prolongar por meses).','Sangramento, podendo ser necessária a transfusão de sangue e derivados.','Disfunção urinária: dificuldade para urinar com necessidade de sondagem da bexiga, podendo persistir por período longo (meses) ou mesmo ser definitivo.','Estreitamento do ânus, com consequente dificuldade para eliminar as fezes, podendo levar à necessidade de novas operações corretivas.','Ostomia (bolsa na barriga onde desembocará o intestino e onde serão coletadas as fezes), podendo ser definitiva e irreversível, ou temporária e reversível conforme a evolução do caso.','Risco de morte em consequência de complicações da cirurgia, principalmente por infecção grave no local, ou problemas relacionados a doenças prévias.'],
     docTitle:'CIRURGIA ORIFICIAL',
     codigo:'MED-316FE',
-    codigoJeova:'MED-619FE'
+    codigoJeova:'MED-619FE',
+    hasIndicacao:true,
+    tipoAto:'cirurgia',
+    riscos:[
+      'Complicações técnicas durante a cirurgia que impeçam a sua realização.',
+      'Suspensão da cirurgia por impossibilidade da realização da anestesia ou por condições técnicas ou clínicas surgidas imediatamente antes do ato cirúrgico.',
+      'Dor no local da cirurgia requerendo medicamentos analgésicos.',
+      'Possibilidade de edema, hematoma, saída de secreções e/ou infecção no local da cirurgia requerendo tratamento futuro.',
+      'Demora ou atraso na cicatrização da ferida operatória (podendo se prolongar por meses).',
+      'Sangramento, podendo ser necessária a transfusão de sangue e derivados.',
+      'Disfunção urinária: dificuldade para urinar com necessidade de sondagem da bexiga (tubo introduzido até a bexiga para esvaziar a urina) que pode persistir por período longo (meses) ou mesmo ser definitivo.',
+      'Estreitamento do ânus, com conseqüente dificuldade para eliminar as fezes, o que pode levar à necessidade de novas operações corretivas.',
+      'Ostomia (bolsa na barriga onde desembocará o intestino e onde serão coletadas as fezes) que pode ser definitiva e irreversível por toda a vida, ou temporária, que poderá ser revertida por cirurgia para o estado prévio de eliminação de fezes pelo ânus de acordo com a evolução do caso.',
+      'Risco de morte em conseqüência de complicações da cirurgia, principalmente por infecção grave no local, ou problemas relacionados a doenças prévias.'
+    ],
+    hasAlternativas:false,
+    preparoNota:null,
+    periodoImediato:false,
+    cirurgico:true,
+    anestesicosPrep:'dos',
+    conclusaoObjeto:'tratamento'
   },
   convencional:{
-    label:'Cirurgia convencional — MED-317FE',
-    intro:(m,proc,ind)=>'Eu, abaixo assinado(a), autorizo o(a) Dr(a). '+m+', equipe médica e assistentes, no Hospital de Clínicas de Porto Alegre, a realizarem o procedimento proposto — '+proc+' — como forma de tratamento para '+ind+'. O(a) médico(a) explicou-me de forma clara a natureza e os objetivos do procedimento e foi dada oportunidade de fazer perguntas, sendo todas elas respondidas completa e satisfatoriamente.\nSei que este procedimento médico não é isento de riscos, já que além daquelas complicações possíveis durante a cirurgia existem outras que podem ocorrer no pós-operatório imediato ou tardio.\nOs possíveis riscos associados a este procedimento foram esclarecidos e são os seguintes:',
-    riscos:['Complicações técnicas durante a cirurgia que impeçam a sua realização.','Suspensão da cirurgia por impossibilidade da realização da anestesia ou por condições técnicas ou clínicas surgidas imediatamente antes do ato cirúrgico.','Dor na região do corte cirúrgico requerendo medicamentos analgésicos.','Possibilidade de permanecer com um dreno para drenar possíveis coleções internas de líquido, sangue ou urina.','Possibilidade de edema, hematoma, saída de secreções e/ou infecção na incisão cirúrgica requerendo tratamento futuro.','Cicatrização esteticamente inadequada por fatores individuais (quelóide, cicatriz hipertrófica, etc).','Sangramento, podendo ser necessária a transfusão de sangue e derivados.','Disfunção urinária: dificuldade para urinar com necessidade de sondagem da bexiga, podendo persistir por período longo (meses) ou mesmo ser definitivo.','Disfunção sexual: alteração na potência sexual com problemas de ereção ou incapacidade de ejaculação, podendo ser irreversíveis.','Ostomia (bolsa na barriga onde desembocará o intestino e onde serão coletadas as fezes), podendo ser definitiva e irreversível, ou temporária e reversível conforme a evolução do caso.','Risco de morte em consequência de complicações da cirurgia, principalmente por infecção grave abdominal, ou problemas relacionados a doenças prévias.'],
-    alternativas:(alt)=>'Fui informado(a) também sobre alternativas terapêuticas ao tratamento proposto, incluindo '+alt+'.',
     docTitle:'CIRURGIA CONVENCIONAL',
     codigo:'MED-317FE',
-    codigoJeova:'MED-617FE'
+    codigoJeova:'MED-617FE',
+    hasIndicacao:true,
+    tipoAto:'cirurgia',
+    riscos:[
+      'Complicações técnicas durante a cirurgia que impeçam a sua realização.',
+      'Suspensão da cirurgia por impossibilidade da realização da anestesia ou por condições técnicas ou clínicas surgidas imediatamente antes do ato cirúrgico.',
+      'Dor na região do corte cirúrgico requerendo medicamentos analgésicos.',
+      'Possibilidade de permanecer com um dreno para drenar possíveis coleções internas de líquido, sangue ou urina.',
+      'Possibilidade de edema, hematoma, saída de secreções e/ou infecção na incisão cirúrgica requerendo tratamento futuro.',
+      'Cicatrização esteticamente inadequada por fatores individuais (quelóide, cicatriz hipertrófica, etc).',
+      'Sangramento, podendo ser necessária a transfusão de sangue e derivados.',
+      'Disfunção urinária: dificuldade para urinar com necessidade de sondagem da bexiga (tubo introduzido até a bexiga para esvaziar a urina) que pode persistir por período longo (meses) ou mesmo ser definitivo.',
+      'Disfunção sexual: alteração na potência sexual com problemas de ereção do pênis ou incapacidade de ejaculação, que podem ser irreversíveis.',
+      'Ostomia (bolsa na barriga onde desembocará o intestino e onde serão coletadas as fezes) que pode ser definitiva e irreversível por toda a vida, ou temporária, que poderá ser revertida por cirurgia para o estado prévio de eliminação de fezes pelo ânus de acordo com a evolução do caso.',
+      'Risco de morte em conseqüência de complicações da cirurgia, principalmente por infecção grave abdominal, ou problemas relacionados a doenças prévias.'
+    ],
+    hasAlternativas:true,
+    preparoNota:null,
+    periodoImediato:false,
+    cirurgico:true,
+    anestesicosPrep:'dos',
+    conclusaoObjeto:'tratamento'
   },
   endoscopico:{
-    label:'Procedimento endoscópico — MED-318FE',
-    intro:(m,proc,ind)=>'Eu, abaixo assinado(a), autorizo o(a) Dr(a). '+m+', equipe médica e assistentes, no Hospital de Clínicas de Porto Alegre, a realizarem o procedimento proposto — '+proc+'. O(a) médico(a) explicou-me de forma clara a natureza e os objetivos do procedimento e foi dada oportunidade de fazer perguntas, sendo todas elas respondidas completa e satisfatoriamente.\nSei que este procedimento médico não é isento de riscos, já que além daquelas complicações possíveis durante a sua realização existem outras que podem ocorrer no pós-operatório imediato ou tardio.\nOs possíveis riscos associados a este procedimento foram esclarecidos e são os seguintes:',
-    riscos:['Complicações técnicas durante o procedimento que impeçam a sua realização.','Suspensão do procedimento por condições técnicas ou clínicas surgidas imediatamente antes da sua realização.','Dor abdominal requerendo medicamentos analgésicos.','Sangramento, podendo ser necessária a transfusão de sangue e derivados, e eventualmente uma cirurgia com retirada da porção do intestino que está sangrando.','Perfuração do intestino com necessidade de uma cirurgia para corrigir o problema.','Ostomia (bolsa na barriga onde desembocará o intestino e onde serão coletadas as fezes), podendo ser definitiva e irreversível, ou temporária e reversível conforme a evolução do caso.','Risco de morte em consequência de complicações do exame ou por problemas relacionados a doenças prévias.'],
-    preparoNota:'Fui informado(a) também que para realização do exame é necessária uma preparação prévia que envolve a tomada de laxantes para limpeza do intestino e uma dieta especial por três dias. Os riscos desta preparação são pequenos, mas incluem a possibilidade de diarreia intensa e desidratação, principalmente se o paciente tomar quantidades pequenas de líquido neste período.',
     docTitle:'PROCEDIMENTO ENDOSCÓPICO',
     codigo:'MED-318FE',
-    codigoJeova:'MED-618FE'
+    codigoJeova:'MED-618FE',
+    hasIndicacao:false,
+    tipoAto:'procedimento',
+    riscos:[
+      'Complicações técnicas durante o procedimento que impeçam a sua realização.',
+      'Suspensão do procedimento por condições técnicas ou clínicas surgidas imediatamente antes da sua realização.',
+      'Dor abdominal requerendo medicamentos analgésicos.',
+      'Sangramento, podendo ser necessária a transfusão de sangue e derivados, e eventualmente uma cirurgia com retirada da porção do intestino que está sangrando.',
+      'Perfuração do intestino com necessidade de uma cirurgia para corrigir o problema.',
+      'Ostomia (bolsa na barriga onde desembocará o intestino e onde serão coletadas as fezes) que pode ser definitiva e irreversível por toda a vida, ou temporária, que poderá ser revertida por cirurgia para o estado prévio de eliminação de fezes pelo ânus de acordo com a evolução do caso.',
+      'Risco de morte em conseqüência de complicações do exame ou por problemas relacionados a doenças prévias.'
+    ],
+    hasAlternativas:false,
+    preparoNota:'Fui informado(a) também que para realização do exame é necessária uma preparação prévia que envolve a tomada de laxantes para limpeza do intestino e uma dieta especial por três dias. Os riscos desta preparação são pequenos, mas incluem a possibilidade de diarréia intensa e desidratação, principalmente se o paciente tomar quantidades pequenas de líquido neste período.',
+    periodoImediato:true,
+    cirurgico:false,
+    anestesicosPrep:'de',
+    conclusaoObjeto:'procedimento'
   }
 };
 const jeovaClause = 'Confirmo que, devido a minha convicção religiosa como Testemunha de Jeová, manifestei à equipe médica que recuso a utilização de sangue ou hemoderivados nos tratamentos médicos usuais. Neste sentido a equipe médica informou que irá tomar todas as medidas assistenciais necessárias para poder atender a esta minha restrição religiosa. Fui devidamente informado(a), no entanto, que durante a realização do procedimento, existe a possibilidade de intercorrências emergenciais que ofereçam risco à minha vida. Nestas situações excepcionais, estou ciente que a equipe médica, por dever ético e legal, utilizará de todos os meios disponíveis para manter a vida do paciente, inclusive com a transfusão de sangue ou de qualquer hemoderivado. Estas decisões serão tomadas diretamente pela equipe médica, com base em critérios técnicos e respaldadas pela necessidade de preservar a vida do paciente. Tais condutas seguirão os protocolos assistenciais estabelecidos para contextos emergenciais, caracterizados por sua excepcionalidade e gravidade.';
@@ -915,32 +856,39 @@ function renderTcle(){
 
   document.getElementById('tc-doc-label').textContent = t.docTitle + (jeova?' (Testemunhas de Jeová)':'');
 
-  let corpo = t.intro(fallback(medico,'______'), fallback(proc,'______'), fallback(ind,'______'));
-  corpo += '\n';
+  const medicoTxt=fallback(medico,'______');
+  const procTxt=fallback(proc,'______');
+  const indTxt=fallback(ind,'______');
+
+  let corpo = 'Eu, abaixo assinado(a), autorizo o(a) Dr(a). '+medicoTxt+', equipe médica e assistentes, no Hospital de Clinicas de Porto Alegre, a realizarem o procedimento proposto - '+procTxt+(t.hasIndicacao?' - como forma de tratamento para '+indTxt:'')+'. O(a) médico(a) explicou-me de forma clara a natureza e os objetivos do procedimento e foi dada oportunidade de fazer perguntas, sendo todas elas respondidas completa e satisfatoriamente.\n';
+  corpo += 'Sei que este procedimento médico não é isento de riscos, já que além daquelas complicações possíveis durante '+(t.tipoAto==='cirurgia'?'a cirurgia':'a sua realização')+' existem outras que podem ocorrer no pós-operatório imediato ou tardio.\n';
+  corpo += 'Os possíveis riscos associados a este procedimento foram esclarecidos e são os seguintes:\n';
   t.riscos.forEach((r,i)=>{ corpo += '    '+(i+1)+'. '+r+'\n'; });
   corpo += '    '+(t.riscos.length+1)+'. Outros riscos (especificar quando pertinente): '+fallback(outrosRiscos,'______')+'.\n\n';
+
   corpo += 'Estou ciente que a lista anterior pode não contemplar todos os riscos conhecidos ou possíveis de acontecer neste procedimento, mas é a lista com os riscos mais comuns.';
   if(t.preparoNota){ corpo += ' '+t.preparoNota; }
   corpo += '\n';
-  if(t.alternativas){ corpo += t.alternativas(fallback(alt,'tratamento clínico conservador'))+'\n'; }
+  if(t.hasAlternativas){ corpo += 'Fui informado(a) também sobre alternativas terapêuticas ao tratamento proposto, incluindo '+fallback(alt,'tratamento clínico conservador')+'.\n'; }
 
-  const semTransfusao = jeova
-    ? 'Reconheço que durante o procedimento médico ou no período pós-operatório, ou mesmo durante a anestesia, novas condições possam requerer procedimentos diferentes ou adicionais daqueles descritos anteriormente neste consentimento. Assim sendo, autorizo a equipe médica a executar esses atos e outros procedimentos considerados necessários e desejáveis. Esta autorização estende-se a todas as condições que necessitarem de tratamento e não sejam do conhecimento da equipe médica até o momento em que o procedimento for iniciado.\n'+jeovaClause
-    : 'Reconheço que durante o procedimento médico ou no período pós-operatório, ou mesmo durante a anestesia, novas condições possam requerer procedimentos diferentes ou adicionais daqueles descritos anteriormente neste consentimento, incluindo transfusão de sangue e hemoderivados. Assim sendo, autorizo a equipe médica a executar esses atos e outros procedimentos considerados necessários e desejáveis. Esta autorização estende-se a todas as condições que necessitarem de tratamento e não sejam do conhecimento da equipe médica até o momento em que o procedimento for iniciado.';
-  corpo += '\n'+semTransfusao+'\n\n';
+  const periodoTxt = t.periodoImediato ? 'no período imediato' : 'no período pós-operatório, ou mesmo durante a anestesia,';
+  const transfusaoTxt = jeova ? '' : ', incluindo transfusão de sangue e hemoderivados';
+  const atoFinalTxt = t.cirurgico ? 'procedimento cirúrgico' : 'procedimento';
+  corpo += '\nReconheço que durante o procedimento médico ou '+periodoTxt+' novas condições possam requerer procedimentos diferentes ou adicionais daqueles descritos anteriormente neste consentimento'+transfusaoTxt+'. Assim sendo, autorizo a equipe médica a executar esses atos e outros procedimentos considerados necessários e desejáveis. Esta autorização estende-se a todas as condições que necessitarem de tratamento e não sejam do conhecimento da equipe médica até o momento em que o '+atoFinalTxt+' for iniciado.\n';
+  if(jeova){ corpo += jeovaClause+'\n'; }
 
-  corpo += 'Autorizo também que qualquer órgão ou tecido removido cirurgicamente seja encaminhado para exames complementares, como parte dos procedimentos necessários para o esclarecimento diagnóstico ou tratamento.\n';
-  corpo += 'Concordo ainda com a administração dos anestésicos considerados necessários. Reconheço que sempre existem riscos para a vida e complicações com a anestesia.\n\n';
+  corpo += '\nAutorizo também que qualquer órgão ou tecido removido cirurgicamente seja encaminhado para exames complementares, como parte dos procedimentos necessários para o esclarecimento diagnóstico ou tratamento.\n';
+  corpo += 'Concordo ainda com a administração '+t.anestesicosPrep+' anestésicos considerados necessários. Reconheço que sempre existem riscos para a vida e complicações com a anestesia.\n\n';
   corpo += 'Autorizo igualmente que imagens do procedimento e exames complementares possam ser utilizados para fins científicos, incluindo apresentação de casos a acadêmicos ou médicos-residentes e apresentações em eventos médicos, sendo garantidos o anonimato e a confidencialidade dos dados. Da mesma forma estou ciente que profissionais devidamente qualificados nas funções de auditores, peritos médicos oficiais, avaliadores em programas de acreditação ou servidores públicos exercendo atividades regulatórias poderão ter acesso aos dados do prontuário, mantendo o compromisso de sigilo destas informações.\n\n';
   corpo += 'Estou ciente também que o tratamento não se limita ao procedimento previsto, sendo que deverei retornar ao consultório/hospital nos dias determinados pela equipe médica, bem como informá-la imediatamente sobre possíveis alterações/problemas que possam surgir.\n\n';
   corpo += 'CONCLUSÃO\n\n';
-  corpo += 'Diante do exposto, declaro estar de pleno acordo com o que consta neste documento e ciente que a obrigação do médico é utilizar todos os meios conhecidos na medicina, e disponíveis no local onde se realiza o tratamento, na busca da saúde do paciente. Fico ciente que eventuais resultados adversos podem ocorrer mesmo com os melhores cuidados técnicos aplicados. Assim, decidi conjuntamente com a equipe médica, que o tratamento proposto acima é a melhor indicação neste momento para o meu quadro clínico.\n';
+  corpo += 'Diante do exposto, declaro estar de pleno acordo com o que consta neste documento e ciente que a obrigação do médico é utilizar todos os meios conhecidos na medicina, e disponíveis no local onde se realiza o tratamento, na busca da saúde do paciente. Fico ciente que eventuais resultados adversos podem ocorrer mesmo com os melhores cuidados técnicos aplicados. Assim, decidi conjuntamente com a equipe médica, que o '+t.conclusaoObjeto+' proposto acima é a melhor indicação neste momento para o meu quadro clínico.\n';
   corpo += 'Certifico que este formulário me foi explicado, que o li ou ele foi lido para mim e entendi o seu conteúdo.\n\n';
   corpo += 'Data: '+fmtDate(data)+'     Hora: '+fallback(hora,'______')+'\n';
   corpo += 'Nome (em letra de forma) do paciente ou responsável: '+fallback(paciente,'______________________________')+'\n';
   corpo += 'Assinatura do paciente ou responsável: __________________________________\n';
   corpo += 'Grau de parentesco do responsável: '+fallback(parentesco,'______')+'\n';
-  corpo += 'Assinatura e CRM do médico: '+fallback(medico,'______')+(crm?' — CRM '+crm:'')+'\n\n';
+  corpo += 'Assinatura e CRM do médico: '+medicoTxt+(crm?' — CRM '+crm:'')+'\n\n';
   corpo += 'Apesar de seu médico poder dar-lhe todas as informações necessárias e aconselhar-lhe, você deve participar do processo de decisão sobre o tratamento e ter sua parcela de responsabilidade pela conduta adotada. Este formulário atesta sua aceitação do tratamento recomendado pelo seu médico.\n';
   corpo += 'O médico deverá registrar a obtenção deste consentimento no Prontuário do Paciente, no item evolução.';
 

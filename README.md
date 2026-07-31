@@ -4,15 +4,17 @@ Assistente médico-administrativo para o Ambulatório de Coloproctologia do
 Serviço de Proctologia (HCPA/UFRGS). Gera, a partir de dados brutos do
 paciente, os documentos padronizados do dia a dia da equipe:
 
-- Pedido de exames (colonoscopia, RSCF, laboratoriais pré-op, TC/RNM)
 - Termos de consentimento livre e esclarecido (TCLE) — orificial,
-  convencional e endoscópico, incluindo a variante Testemunhas de Jeová
+  convencional e endoscópico, incluindo a variante Testemunhas de Jeová;
+  texto verbatim dos modelos oficiais (MED-316/317/318FE e 617/618/619FE),
+  só os campos específicos do paciente são editáveis
 - Receituário (alta hospitalar padrão, preparo de cólon, tratamento
   conservador de hemorroida/fissura/constipação)
 - Evolução pós-alta
 - Encaminhamento / resumo clínico (evolução ambulatorial completa)
 - Orientações ao paciente em linguagem leiga
-- Rotina do serviço (agenda, equipe, checklists, contatos)
+- Rotina do serviço + manual de integração do doutorando (papel esperado,
+  avaliação, agenda, equipe, checklists, contatos)
 
 ## Como abrir
 
@@ -45,6 +47,8 @@ campos em aberto no app, para preenchimento e validação do preceptor:
 - Esquema medicamentoso do tratamento conservador de doença
   hemorroidária, fissura anal e constipação
 - Produto/posologia padrão do preparo de cólon para colonoscopia
+- Manual do doutorando (painel "Rotina do serviço"): logística do
+  primeiro dia e critérios da ficha de avaliação formal do estágio
 
 ## Roadmap sugerido
 

@@ -25,9 +25,10 @@ Um único arquivo com:
 - Helpers: `fmtDate`, `fallback(v, placeholder)`, `makeChips`/`chipsSelected`
   (grupos de opções tipo chip/tag), `copyPreview`, `toast`
 
-Módulos (panels) hoje: pedido de exames, TCLE, receituário, evolução
-pós-alta, resumo clínico/encaminhamento, orientações ao paciente, rotina
-do serviço.
+Módulos (panels) hoje: TCLE, receituário, evolução pós-alta, resumo
+clínico/encaminhamento, orientações ao paciente, rotina do serviço
+(inclui o manual de integração do doutorando). O módulo de pedido de
+exames foi removido a pedido do preceptor.
 
 ## Fonte de verdade: `docs/`
 
@@ -39,7 +40,12 @@ do serviço.
 **Qualquer mudança de protocolo/texto legal deve ser refletida tanto em
 `docs/` quanto na lógica/textos de `src/index.html`** (ex.: dentro de
 `renderTcle()`). Ao editar textos de TCLE, checar contra o `.txt` oficial
-correspondente para não divergir do documento assinado pelo paciente.
+correspondente para não divergir do documento assinado pelo paciente —
+o texto atual de `tcleBase`/`renderTcle()` é verbatim dos 6 arquivos
+`docs/med-3{16,17,18}fe_*` e `docs/med-6{17,18,19}fe_*`, inclusive
+ortografia antiga ("conseqüência", "diarréia") e a grafia "Hospital de
+Clinicas" sem acento — não "corrigir" isso sem antes checar se o
+documento oficial mudou.
 
 ## Pendências conhecidas (campos em aberto no app)
 
@@ -48,6 +54,11 @@ correspondente para não divergir do documento assinado pelo paciente.
   (`rx-med1`/`rx-med2`), sem posologia padrão pré-preenchida
 - Produto/posologia padrão de preparo de cólon para colonoscopia —
   idem, campo livre em `rx-preparo-produto`
+- Manual do doutorando (painel "Rotina do serviço"): logística do
+  primeiro dia (crachá/acesso AGHU, jaleco, a quem se apresentar) e os
+  critérios da ficha de avaliação formal do estágio ainda não foram
+  confirmados com o preceptor — marcados como `<div class="alert">` no
+  próprio painel
 
 Antes de "resolver" essas pendências com um valor fixo, confirmar com o
 preceptor — não são lacunas de bug, são decisões clínicas em aberto.
